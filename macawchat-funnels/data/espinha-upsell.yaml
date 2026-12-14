@@ -1,0 +1,110 @@
+# A espinha do workflow de upsell (Upsell 1 e Upsell 2). Não muda de produto para produto.
+# Decisão do dono, 15/11/2026 (regras 45 a 47). É o contrário do front: a lead PAGA PRIMEIRO,
+# recebe na hora, ouve o agradecimento e só então vem o próximo nível.
+# Cada etapa tem uma FUNÇÃO. O squad escreve a partir da função, da escada aprovada
+# (output/{slug}/upsell/ESCADA.json) e do front aprovado, nunca a partir de frases de outro nicho.
+# Tamanho · médio. Mais curto que o front, mas não é seco: bate na dor, é agressivo, e passa
+# sempre pela revisão Diamand (regra 39) antes do checkpoint 1.
+
+niveis:
+  u1: "5 ofertas, 5 produtos complementares ao front. Começa 15 min depois da entrega do front (gatilho tag Front {Produto})."
+  u2: "5 ofertas, 5 produtos complementares ao front e ao U1. Só para quem comprou o U1, 15 min depois da entrega dele (gatilho tag Upsell 1 {Produto})."
+
+ordem: [U1, U2, U3, sorteio_preco, U4, R1, R2, R3, R4, U5, U6]
+
+etapas:
+  U1:
+    nome: "Ponte"
+    funcao: >-
+      O narrador agradece de verdade pela compra anterior e conta que tem mais uma coisa que
+      ele não mostra para qualquer um. Liga a compra que ela acabou de fazer ao próximo passo.
+    precisa_ter:
+      - "agradecimento curto e sincero, pelo nome da compra anterior (nome + benefício, regra 47)"
+      - "o gancho · 'tem mais uma coisa' sem revelar ainda o produto"
+    tamanho: "1 áudio de até 40 s e 1 balão"
+    tempo: "logo depois do sorteio da oferta (o fluxo 00 já esperou 15 min)"
+
+  U2:
+    nome: "Dor nova"
+    funcao: >-
+      Mostra o problema que o produto anterior não resolve sozinho, agressivo, até a lead sentir
+      que falta uma peça. Nunca diminui o que ela já comprou: o que comprou é o começo, isto aqui
+      é o que leva mais longe.
+    precisa_ter:
+      - "a cena da dor nova no dia a dia, com o custo de ficar sem resolver"
+      - "o inimigo ou a frustração que essa dor traz (regra 38, zero compliance de copy)"
+      - "nenhum preço ainda"
+    tamanho: "2 ou 3 áudios de até 45 s, cada um com a versão escrita curta, e uma pergunta simples"
+    tempo: "espera a resposta por 30 min; sem resposta segue para o U3"
+
+  U3:
+    nome: "Oferta"
+    funcao: >-
+      Apresenta o produto da oferta pelo NOME + BENEFÍCIO agressivo, com promessa mais forte que a
+      do front (regra 47), e explica a regra do upsell · você paga e recebe na hora.
+    precisa_ter:
+      - "nome do produto sempre junto com o benefício, em toda menção"
+      - "a transformação, não a lista de arquivos (regra 41)"
+      - "'você faz o Pix e recebe na mesma hora, aqui mesmo'"
+      - "uma pergunta de decisão no fim, sozinha no balão"
+      - "o preço NÃO entra no áudio (regra 46). Ele vem no U4, por texto"
+    tamanho: "1 ou 2 áudios de até 50 s e a pergunta"
+    tempo: "espera 30 min; sem resposta, 1 lembrete curto e mais 30 min"
+
+  sorteio_preco:
+    nome: "Sorteio do preço"
+    funcao: "Cada oferta sorteia 1 dos 5 preços (20% cada), medir_por venda, random_every_time false."
+    precos: ["19,90", "29,90", "47,00", "67,00", "97,00"]
+    tag: "Preço U{N} {Produto} {P}"
+
+  U4:
+    nome: "Pix"
+    funcao: "O valor da versão por texto, a chave e o nome no banco, e a mensagem pronta para encaminhar."
+    precisa_ter:
+      - "valor sorteado só no texto (em religioso, contribuição sugerida e livre, regra 43)"
+      - "chave de celular com +55 (regra 42) e o nome exato no banco"
+      - "a chave sozinha num balão para copiar"
+      - "a mensagem pronta para encaminhar, com nome do produto + benefício, valor e chave"
+      - "pedido do comprovante aqui mesmo"
+    tamanho: "1 áudio curto sem valor e 4 balões"
+
+  R1_R4:
+    nome: "Cobrança do upsell"
+    funcao: >-
+      Lembra a lead do que ela está a um Pix de ter, sempre pelo nome + benefício, sem citar
+      valor, sem ameaça e sem humilhação (regra 14). Leitor de comprovante e Pixel em cada toque.
+    toques:
+      R1: "30 min depois do Pix"
+      R2: "90 min depois do R1"
+      R3: "4 h depois do R2"
+      R4: "4 h depois do R3 · último, avisa que é o último"
+    janela_24h: "a última mensagem sai no máximo ~10 h depois do comprovante anterior, dentro das 24 h (regra 40, WZ-QG-36)"
+
+  U5:
+    nome: "Entrega"
+    funcao: >-
+      Comprovante aprovado pelo leitor → entrega na hora o ebook do produto comprado, um áudio de
+      como usar hoje mesmo e o agradecimento. É aqui, e só aqui, que o material sai (regra 46).
+    precisa_ter:
+      - "o PDF do produto (1 ebook de até 20 páginas, nome do arquivo = nome do produto)"
+      - "áudio de como usar, com o primeiro passo para hoje"
+      - "agradecimento pela confiança"
+    tamanho: "1 documento, 1 áudio de até 50 s e 1 ou 2 balões"
+
+  U6:
+    nome: "Ponte final"
+    funcao: >-
+      No U1, prepara o terreno para o U2 sem vender ainda ('daqui a pouco eu te conto mais uma
+      coisa'), que começa 15 min depois. No U2, fecha a conversa com carinho e com o primeiro
+      passo de uso, sem nova oferta.
+    tamanho: "1 balão"
+
+erro_comum:
+  - "mandar o material antes do comprovante"
+  - "falar o preço no áudio"
+  - "chamar o produto só de 'material', 'livrinho' ou 'bônus', sem o nome e o benefício"
+  - "promessa igual ou mais fraca que a do front"
+  - "repetir produto ou promessa de outro nível (regra 45)"
+  - "cobrança passando de 24 h desde o último comprovante"
+
+gates: [WZ-QG-33, WZ-QG-34, WZ-QG-35, WZ-QG-36]

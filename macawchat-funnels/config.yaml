@@ -1,0 +1,285 @@
+# macawchat-funnels · criador de workflows de WhatsApp X1 (material antes do Pix) para o macawchat
+# Gerado pelo squad-creator-pro (*create-squad) em 21/10/2026 a partir de
+# macawchat-funnels/docs/BRIEFING-SQUAD-WORKFLOW-ZAP.md (fonte canônica das regras).
+
+squad:
+  name: macawchat-funnels
+  version: 1.1.0
+  short-title: "MacawChat Funnels · workflows de WhatsApp X1 para o macawchat"
+  description: >-
+    Recebe as 6 respostas fixas da entrada (público, dor, nome chiclete do mecanismo,
+    entregável, Pix e idioma) e devolve o workflow de WhatsApp do produto do front, do primeiro
+    contato ao pós-pagamento, com o material entregue antes do Pix. Fase 1 entrega o
+    workflow para leitura (mapa, roteiro bloco a bloco com par áudio+texto, variantes de
+    preço, lista de produção, pedidos de mídia de autoridade, lista de troca do narrador,
+    analisador, CRM, base de dúvidas e relatório do auditor) e para no checkpoint humano.
+    Depois da aprovação do texto e do custo, a produção escreve os 5 ebooks (markdown, design
+    system, PDF diagramado), gera capas e ilustrações no Nano Banana e os áudios no ElevenLabs,
+    sobe tudo no Supabase e cria o fluxo como rascunho no MacawChat pelo MCP, com o teste A/B de 5
+    versões, leitor de comprovante e Pixel. O dono revisa no app e publica. O JSON de
+    importação continua como alternativa (*gerar-json). Segundo modo, *auditar-workflow, lê um export existente e devolve um
+    relatório de problemas sem alterar nada. Agnóstico de nicho e de mecanismo.
+    Fora de escopo, upsell, order bump, grupo e downsell.
+  author: "AIOX Team"
+  icon: "💬"
+  entry_agent: funnels-chief
+  slashPrefix: macawchat-funnels
+
+entry_agent: funnels-chief
+slash_prefix: "macawchat-funnels"
+type: pipeline
+tested: true
+
+metadata:
+  version: "1.1.0"
+  market: "BR"
+  language: "pt-BR (o squad opera em pt-BR; o workflow sai no idioma da pergunta 6, regra 48)"
+  squad_type: "pipeline"
+  platform: "macawchat (MCP FlowSpec em rascunho, ou export macawchat_flow: 1)"
+  canonical_source: "macawchat-funnels/docs/BRIEFING-SQUAD-WORKFLOW-ZAP.md"
+  method_source: "data/fontes-e-mentes.md"
+
+# Não lê nem escreve workspace.
+# Escreve só em macawchat-funnels/output/{slug}/ e macawchat-funnels/lexicos/.
+workspace_integration:
+  level: none
+  rationale: >-
+    Tudo o que o squad precisa vem das 6 respostas da entrada. Toda entrega vai em
+    macawchat-funnels/output/{slug}/ (fora do git, como nos outros squads deste repo)
+    e o léxico de cada nicho em macawchat-funnels/lexicos/{slug}.json (versionado).
+  write_paths: []
+  template_namespace: workflow-zap
+  owner: macawchat-funnels
+  execution_mode: none
+
+settings:
+  activation:
+    show_context_report: false
+    show_preload_report: false
+    show_quick_commands: true
+    quick_commands_limit: 6
+    yolo_required: false
+  execution:
+    mode: incremental
+    zero_questions: false
+    autonomous: false
+  output:
+    base_path: "macawchat-funnels/output/{slug}/"
+    rule: >-
+      Uma pasta por produto, macawchat-funnels/output/{slug}/, onde {slug} vem do nome chiclete
+      do mecanismo em kebab-case. Fase 1 grava WORKFLOW-ZAP-{SLUG}-v{N}.md e
+      flow-spec.json (rascunho, aprovacao.aprovado false). A produção grava producao.json,
+      design-system/, ebooks/md/, ebooks/pdf/, imagens/, audios/, midia-extra/ (do dono),
+      midias-manifest.json, flowspec.json e MACAW.md. *gerar-json grava
+      {slug}.macawchat.json e MIDIAS.md. Auditoria grava AUDITORIA-{arquivo}-{aaaa-mm-dd}.md ao lado do JSON auditado
+      ou em macawchat-funnels/output/{slug}/. Versões novas não sobrescrevem as antigas.
+
+# Duas fases com checkpoint humano no meio. A fase 2 é bloqueada por script
+# (build-macawchat.mjs recusa spec sem aprovacao.aprovado/por/em).
+phases:
+  - id: fase-1-workflow
+    command: "*novo-workflow"
+    ends_with: checkpoint-aprovacao
+  - id: checkpoint-aprovacao
+    human: true
+    gate: "checklists/checkpoint-aprovacao.md"
+  - id: producao-midia
+    command: "*produzir-midia"
+    requires: "aprovação explícita do workflow e do custo, registrada no workflow e no flow-spec"
+    gate: "checklists/ebooks.md"
+  - id: subida-midia
+    command: "*subir-midia"
+    gate: "checklists/midia-upload.md"
+  - id: rascunho-macawchat
+    command: "*subir-macawchat"
+    ends_with: checkpoint-publicacao
+  - id: checkpoint-publicacao
+    human: true
+    rule: "o squad nunca publica; publicar_fluxo só com o 'sim' do dono (regra 34)"
+  - id: alternativa-json
+    command: "*gerar-json"
+    requires: "aprovação explícita registrada no workflow e no flow-spec"
+
+scripts:
+  audit: "node macawchat-funnels/scripts/audit-macawchat.mjs"
+  transcribe: "node macawchat-funnels/scripts/transcribe-audios.mjs"
+  build: "node macawchat-funnels/scripts/build-macawchat.mjs"
+  agnostico: "node macawchat-funnels/scripts/check-agnostico.mjs"
+  producao: "node macawchat-funnels/scripts/extrair-producao.mjs"
+  audios: "node macawchat-funnels/scripts/gen-audios.mjs"
+  imagens: "node macawchat-funnels/scripts/gen-images.mjs"
+  ebooks: "node macawchat-funnels/scripts/build-ebooks.mjs"
+  upload: "node macawchat-funnels/scripts/upload-supabase.mjs"
+  flowspec: "node macawchat-funnels/scripts/build-flowspec.mjs"
+  dividir_fluxos: "node macawchat-funnels/scripts/split-flowspec.mjs"
+  macaw_mcp: "node macawchat-funnels/scripts/macaw-mcp.mjs"
+  check_escada: "node macawchat-funnels/scripts/check-escada.mjs"
+  resultado: "node macawchat-funnels/scripts/resultado-ab.mjs"
+  revisar_audios: "node macawchat-funnels/scripts/revisar-audios.mjs"
+  tests: "node --test macawchat-funnels/tests/scripts.test.mjs"
+
+pattern_library:
+  prefix: WZ
+  naming_convention:
+    format: "{PREFIX}-{CATEGORY}-{NUMBER}"
+    example: "WZ-QG-001"
+  categories:
+    - id: QG
+      name: "Quality Gates"
+      description: "Gates da seção 11 do briefing, em checklists/gates-workflow.md"
+    - id: AU
+      name: "Auditoria"
+      description: "Checagens do modo *auditar-workflow, em checklists/auditoria-json.md"
+  patterns: []
+
+task_standards:
+  enforce_anatomy: true
+  validator: "WZ-TP-001"
+  required_fields:
+    - task_name
+    - status
+    - responsible_executor
+    - execution_type
+    - input
+    - output
+    - action_items
+    - acceptance_criteria
+
+workflow_config:
+  checkpoint_policy: always_active
+  fail_fast: true
+  allow_manual_override: false
+
+# 14 agentes. 4 têm lente de elite mind já clonada em aiox-copy/agents/
+# (ver data/fontes-e-mentes.md). Os demais são papéis funcionais, sem clone.
+agents:
+  - id: funnels-chief
+    file: agents/funnels-chief.md
+    tier: 0
+    role: orchestrator
+    model: opus
+  - id: intake-strategist
+    file: agents/intake-strategist.md
+    tier: 0
+    role: diagnosis
+    model: opus
+    mind_lens: "John Carlton (gancho de um detalhe só, prova de quem viveu)"
+  - id: flow-architect
+    file: agents/flow-architect.md
+    tier: 1
+    role: architect
+    model: opus
+  - id: audio-scriptwriter
+    file: agents/audio-scriptwriter.md
+    tier: 1
+    role: writer
+    model: opus
+    mind_lens: "Ry Schwartz (conversa a dois, coaching da decisão, porta aberta)"
+  - id: text-writer
+    file: agents/text-writer.md
+    tier: 1
+    role: writer
+    model: sonnet
+    mind_lens: "Joe Sugarman (escorregador, uma ideia por linha, curiosidade)"
+  - id: pix-closer
+    file: agents/pix-closer.md
+    tier: 1
+    role: writer
+    model: opus
+    mind_lens: "Dan Kennedy (take-away, faz agora, follow-up pela identidade)"
+  - id: deliverables-producer
+    file: agents/deliverables-producer.md
+    tier: 2
+    role: producer
+    model: sonnet
+  - id: workflow-auditor
+    file: agents/workflow-auditor.md
+    tier: 2
+    role: reviewer
+    model: opus
+  - id: json-assembler
+    file: agents/json-assembler.md
+    tier: 3
+    role: assembler
+    model: sonnet
+  - id: diamand-reviewer
+    file: agents/diamand-reviewer.md
+    tier: 1
+    role: reviewer
+    model: opus
+    mind_lens: "André Diamand (Sexy Canvas: 14 gatilhos, Power Combos, zero compliance), via aiox-ad-writer/agents/sexy-canvas-writer.md"
+  - id: ebook-author
+    file: agents/ebook-author.md
+    tier: 1
+    role: writer
+    model: opus
+  - id: ebook-designer
+    file: agents/ebook-designer.md
+    tier: 2
+    role: designer
+    model: sonnet
+  - id: media-producer
+    file: agents/media-producer.md
+    tier: 2
+    role: producer
+    model: sonnet
+  - id: macaw-publisher
+    file: agents/macaw-publisher.md
+    tier: 3
+    role: publisher
+    model: sonnet
+
+tasks:
+  - id: novo-workflow
+  - id: novo-upsell
+  - id: propor-escada-upsell
+  - id: derivar-propostas
+  - id: desenhar-mapa
+  - id: roteirizar-audios
+  - id: escrever-textos
+  - id: escrever-pix-cobranca
+  - id: produzir-entregaveis
+  - id: variar-preco
+  - id: auditar-gates
+  - id: refazer-bloco
+  - id: gerar-json
+  - id: trocar-narrador
+  - id: auditar-workflow
+  - id: revisar-diamand
+  - id: ler-resultado
+  - id: ouvir-leads
+  - id: criar-agentes
+  - id: biblioteca-funis
+  - id: produzir-tudo
+  - id: escrever-ebooks
+  - id: criar-design-system
+  - id: gerar-imagens
+  - id: gerar-audios
+  - id: diagramar-ebooks
+  - id: subir-midia
+  - id: subir-macawchat
+
+commands:
+  - "*novo-workflow · entrada de 6 perguntas → workflow para leitura (fase 1), para no checkpoint"
+  - "*novo-upsell {slug} · Upsell 1 e Upsell 2 a partir do front aprovado (escada de 10 produtos, pague primeiro, 5 ofertas × 5 preços), sem publicar"
+  - "*variar-preco · teste A/B de 5 versões (ângulo do E1 + preço) e confere que a cobrança não cita valor"
+  - "*refazer-bloco {id} · reescreve um bloco mantendo o resto"
+  - "*revisar-diamand · revisão agressiva pelo Sexy Canvas (André Diamand), antes do checkpoint"
+  - "*ler-resultado {produto} · resultado do teste A/B, funil por coluna e vendas, e grava o aprendizado"
+  - "*ouvir-leads {produto} · objeções, dúvidas e palavras reais dos leads"
+  - "*biblioteca · estrutura e números dos fluxos publicados"
+  - "*produzir-tudo · com workflow e custo aprovados, faz ebooks, imagens e áudios, sobe e cria o rascunho no MacawChat"
+  - "*produzir-midia · 5 ebooks (md, design system, PDF), imagens no Nano Banana, áudios no ElevenLabs"
+  - "*subir-midia · sobe a mídia no Supabase e grava o midias-manifest.json"
+  - "*subir-macawchat · cria os 15 fluxos em rascunho no MacawChat (teste fatorial 5 ângulos × 5 preços, regra 44), sem publicar"
+  - "*gerar-json · só com workflow aprovado, arquivo de importação do macawchat (mídia pelo manifest ou vazia)"
+  - "*trocar-narrador {nome} · aplica o nome do especialista parceiro e lista os áudios a regravar"
+  - "*auditar-workflow {json} · lê um export existente e devolve o relatório de problemas, sem alterar"
+
+dependencies:
+  scripts: ["node >= 18", "npm install --prefix macawchat-funnels (marked, playwright-core)", "ffmpeg no PATH", "Chrome ou Edge instalado"]
+  mcp: ["macawchat (https://mcp.macawchat.com/mcp), permissões ler, construir e ativar"]
+  env:
+    - "GEMINI_API_KEY (transcrição no *auditar-workflow e imagens Nano Banana; para imagem o projeto da chave precisa de faturamento ativo)"
+    - "ELEVENLABS_API_KEY (áudios; vozes por gênero e modelo eleven_v4 em data/vozes-elevenlabs.json)"
+    - "VITE_SUPABASE_URL, SUPABASE_PROJECT_REF, SUPABASE_ACCESS_TOKEN (upload no bucket meta-cdn)"

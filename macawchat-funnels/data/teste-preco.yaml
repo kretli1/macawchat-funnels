@@ -1,0 +1,73 @@
+# Teste A/B de 5 versões (copy + preço). Sempre feito, em todo workflow, já no front, e já
+# montado no rascunho do MacawChat. Fonte: briefing seção 6 (preço) e decisão do dono de
+# 14/11/2026 (regra 37). DESDE 15/11/2026 O TESTE É FATORIAL: 5 ângulos × 5 preços = 25 combinações.
+# O Front sorteia o ângulo (tag AB {Produto} {V}) e cada fluxo de ângulo sorteia o preço quando a
+# lead responde o E1 (tag Preço {Produto} {P}). Funciona sem regravar nada porque o E1 só depende do
+# ângulo e a oferta (E3, áudio A04, E4, E5) só do preço: o roteiro continua escrito em 5 versões
+# (a versão {V} leva o ângulo {V} e o preço {V}) e o split-flowspec.mjs separa as duas metades.
+# Amostra: 30 leads por combinação = 750 leads para ler as 25; ângulo e preço somados decidem antes.
+
+padrao:
+  medir_por: venda
+  random_every_time: false   # o contato cai sempre no mesmo ramo
+  posicao: "logo depois do once e da coluna Novos, antes do E1 (sorteio_versao). O E1 já é da versão"
+  ramos:
+    - { id: a, label: A, peso: 20, preco: "9,90",  angulo: "ângulo A do E1" }
+    - { id: b, label: B, peso: 20, preco: "19,90", angulo: "ângulo B do E1" }
+    - { id: c, label: C, peso: 20, preco: "29,90", angulo: "ângulo C do E1" }
+    - { id: d, label: D, peso: 20, preco: "39,90", angulo: "ângulo D do E1" }
+    - { id: e, label: E, peso: 20, preco: "49,90", angulo: "ângulo E do E1" }
+  rotulos: "na ordem crescente dos preços, A é o mais barato"
+
+angulos:
+  o_que_e: >-
+    O jeito de entrar na conversa. Cada versão abre o E1 por uma porta diferente, com a
+    mesma espinha (quem sou, dor funda, detalhe no ar, posso te mandar?) e o mesmo mecanismo.
+  como_escolher: >-
+    O intake-strategist propõe 5 ângulos diferentes de verdade a partir da dor (pergunta 2)
+    e do mecanismo. Nunca 5 vezes o mesmo texto com palavras trocadas.
+  exemplos_de_porta:
+    - "a cena da dor no dia a dia (o momento em que ela aparece)"
+    - "o que o lead já tentou e não resolveu (a frustração)"
+    - "a descoberta do narrador (a história de como achou o detalhe)"
+    - "o medo do que vem se nada mudar (o custo de esperar)"
+    - "a pessoa querida que sofre junto (o lado de quem convive)"
+  o_que_muda_no_e1: "os 3 áudios (A01-{V}, A02-{V}, A03-{V}), os balões, a pergunta, o lembrete e o toque do E1"
+
+o_que_varia_por_ramo:
+  - "E1 inteiro, com o ângulo da versão (3 áudios, balões, lembrete e toque)"
+  - "coluna Oferta (fica na raia para o ramo não se perder)"
+  - "bloco E3 inteiro (áudio regravado com o preço falado, mesmo texto com o valor trocado)"
+  - "balão do Pix no E5 (chave, nome no banco e valor)"
+  - "mensagem pronta para encaminhar (leva o valor)"
+  - "lembretes do E3, que não citam valor mas ficam na raia"
+  - "E4 entrega, que fica na raia porque o E5 vem logo depois"
+
+o_que_nao_varia:
+  - "o sorteio (um só, antes do E1)"
+  - "o material entregue (os 5 ebooks), o E3 fora o valor, o E4 e o E5 fora o valor"
+  - "cobrança F1 a F16, sem valor, comum a todos os ramos"
+  - "analisador, pixel e pós-pagamento"
+
+custo:
+  audios_a_mais: "o E1 sai 5 vezes (15 áudios) e o E3 5 vezes. A estimativa do checkpoint já conta isso"
+
+analisador:
+  piso: "abaixo do menor preço em teste (padrão, valor pago acima de R$ 9,00 quando o menor é 9,90). Em workflow religioso, R$ 1,00 (regra 43: contribuição sugerida e livre)"
+  pixel: "Purchase com o valor lido do comprovante, para cada ramo chegar com o valor certo no Meta"
+
+leitura_do_resultado: >-
+  Fatorial (padrão desde 15/11/2026). O resultado sai em três leituras, todas por receita por lead
+  que entrou: por ângulo (os 5 preços somados), por preço (os 5 ângulos somados) e por combinação
+  (as 25 células). Ângulo e preço somados juntam amostra 5 vezes mais rápido e decidem primeiro; a
+  célula só decide com 30 leads ou mais. resultado-ab.mjs → analisarFatorial, com a coleta das tags
+  AB {Produto} {V} (ângulo) e Preço {Produto} {P} (preço).
+
+tabela_de_ramos_no_workflow: >-
+  O workflow da fase 1 traz a tabela rótulo, peso, ângulo, preço e refs do E1, da oferta e do
+  Pix (e1_conexao_a, e3_oferta_a, e5_pix_a ... _e) para montar o sorteio sem erro de ordem.
+
+sorteio_do_preco: >-
+  Fica dentro de cada fluxo de ângulo, depois da coluna Oferta (quando a lead responde o E1), com os
+  5 preços em 20% cada, medir_por venda e random_every_time false. Cada ângulo sorteia por conta
+  própria, então todo ângulo testa os 5 preços na mesma proporção.

@@ -1,0 +1,23 @@
+{
+  "_leia": "Design system dos ebooks de um workflow. O ebook-designer copia para macawchat-funnels/output/{slug}/design-system/tokens.json e preenche pelo público (data/tom-por-publico.yaml) e pelo tema. build-ebooks.mjs transforma em variáveis CSS sobre templates/ebook-base.css. Ajuste fino opcional em design-system/ebook.css. Regras: contraste do texto sobre o fundo de pelo menos 7:1 (público de mais idade lê no celular), corpo de 12 a 14 pt, no máximo 2 fontes do Google Fonts, cor primária para títulos e destaques, secundária só para detalhe. O estilo_imagem entra em todo prompt de capa e ilustração, para os 5 ebooks parecerem uma coleção.",
+  "nome": "{nome do tema}",
+  "publico": "{público da entrada}",
+  "fontes": {
+    "titulo": "Merriweather",
+    "texto": "Nunito",
+    "google_fonts": "https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Nunito:wght@400;700&display=swap"
+  },
+  "cores": {
+    "fundo": "#FFFDF7",
+    "texto": "#2E2A25",
+    "suave": "#6B6258",
+    "primaria": "#5B7B4A",
+    "secundaria": "#D4874E",
+    "destaque_fundo": "#F3F0E2",
+    "borda": "#E4DCCB"
+  },
+  "tamanho": { "base": "12.5pt", "entrelinha": "1.6" },
+  "raio": "10px",
+  "pagina": { "formato": "A5" },
+  "estilo_imagem": "{ex.: soft watercolor and gouache, warm natural light, cozy and calm, no text}"
+}

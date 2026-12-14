@@ -1,0 +1,1739 @@
+{
+  "macawchat_flow": 1,
+  "nome": "Método X - Front",
+  "fluxo": {
+    "nodes": [
+      {
+        "id": "trigger",
+        "type": "custom",
+        "position": {
+          "x": 0,
+          "y": 0
+        },
+        "data": {
+          "ref": "gatilho",
+          "kind": "trigger",
+          "triggers": [
+            {
+              "id": "t1",
+              "type": "dm",
+              "canais": [
+                "whatsapp"
+              ],
+              "keyword": "ingrediente",
+              "operator": "contains",
+              "match_mode": "keywords"
+            },
+            {
+              "id": "a9af1ef5-9ad6-50f5-b7ff-4c74d28ed7cf",
+              "type": "media_message",
+              "canais": [
+                "whatsapp"
+              ],
+              "keyword": "",
+              "operator": "contains",
+              "match_mode": "keywords"
+            }
+          ],
+          "apelidos_usados": [
+            "acoes_1",
+            "acoes_2",
+            "acoes_3",
+            "acoes_4",
+            "acoes_5",
+            "acoes_6",
+            "acoes_7",
+            "analise_1",
+            "analise_2",
+            "analise_3",
+            "analise_4",
+            "escolha_1",
+            "espera_1",
+            "espera_2",
+            "espera_3",
+            "gatilho",
+            "horario_1",
+            "mensagem_1",
+            "mensagem_10",
+            "mensagem_11",
+            "mensagem_12",
+            "mensagem_13",
+            "mensagem_14",
+            "mensagem_15",
+            "mensagem_16",
+            "mensagem_17",
+            "mensagem_18",
+            "mensagem_19",
+            "mensagem_2",
+            "mensagem_20",
+            "mensagem_21",
+            "mensagem_22",
+            "mensagem_23",
+            "mensagem_24",
+            "mensagem_25",
+            "mensagem_26",
+            "mensagem_27",
+            "mensagem_28",
+            "mensagem_29",
+            "mensagem_3",
+            "mensagem_30",
+            "mensagem_31",
+            "mensagem_32",
+            "mensagem_4",
+            "mensagem_5",
+            "mensagem_6",
+            "mensagem_7",
+            "mensagem_8",
+            "mensagem_9",
+            "outro_fluxo_1",
+            "pixel_1",
+            "pixel_2",
+            "pixel_3",
+            "pixel_4",
+            "pixel_5",
+            "resposta_1",
+            "resposta_10",
+            "resposta_11",
+            "resposta_12",
+            "resposta_13",
+            "resposta_14",
+            "resposta_15",
+            "resposta_16",
+            "resposta_17",
+            "resposta_18",
+            "resposta_19",
+            "resposta_2",
+            "resposta_20",
+            "resposta_21",
+            "resposta_22",
+            "resposta_23",
+            "resposta_24",
+            "resposta_3",
+            "resposta_4",
+            "resposta_5",
+            "resposta_6",
+            "resposta_7",
+            "resposta_8",
+            "resposta_9",
+            "sorteio_1",
+            "sorteio_2",
+            "sorteio_3",
+            "sorteio_4",
+            "sorteio_5",
+            "uma_vez_1",
+            "uma_vez_2"
+          ],
+          "entry_column_id": "fe7de032-16ea-5dab-a16a-0a0ece0f3c4c"
+        }
+      },
+      {
+        "id": "73e3c94b-1a79-59ed-86c7-cb8afb52bad3",
+        "type": "custom",
+        "position": {
+          "x": 1192,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_1",
+          "kind": "message",
+          "items": [
+            {
+              "id": "b9327449-27ed-557b-aee6-389884680a38",
+              "text": "Eu preparei esse material com muito cuidado. Isso faz parte do passo a passo que eu uso no dia a dia.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 15
+            },
+            {
+              "id": "fda13318-5dca-5041-a6f6-1d9e6ed7a6ae",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-1.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-2.m4a"
+            },
+            {
+              "id": "a621cd58-007f-56f3-84f7-021b1d3d0b4a",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-3.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-4.m4a"
+            },
+            {
+              "id": "6d3ee9ed-abf5-54cd-851c-6f01d9ea76dc",
+              "text": "Aqui vai a explicação de como funciona, bem direitinho.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "4438a4a5-86e4-5d1f-9298-baed29919210",
+              "text": "Muita gente me procura com essa mesma situação. Eu também já passei por isso e sei como é.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "317aeeb7-2a6d-5461-b0a4-7b19c4b20ce8",
+              "text": "Posso te enviar aqui?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "ca813a60-a679-50dc-8d0a-57a0fc280c2b",
+        "type": "custom",
+        "position": {
+          "x": 1632,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_1",
+          "kind": "wait_reply",
+          "timeout_unit": "minutes",
+          "timeout_amount": 5
+        }
+      },
+      {
+        "id": "1ac0645e-25fd-58db-ab6a-b12043ee3a25",
+        "type": "custom",
+        "position": {
+          "x": 2008,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_2",
+          "kind": "message",
+          "items": [
+            {
+              "id": "m1",
+              "text": "Posso te contar uma coisa? Presta atenção nesse detalhe, que ele faz diferença.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "084dc7c1-65a8-5e11-94cf-6cdce04e642c",
+        "type": "custom",
+        "position": {
+          "x": 4392,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_3",
+          "kind": "message",
+          "items": [
+            {
+              "id": "278c240c-337e-5bd0-b5d5-35b9f36bbc59",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-5.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-6.m4a"
+            },
+            {
+              "id": "91949e90-98c7-571b-b754-650790abce6d",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-7.png",
+              "type": "image"
+            },
+            {
+              "id": "m1",
+              "text": "Vai com calma e segue a ordem que eu te passei.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "5111eac2-3d33-5b71-9c0c-f0b6ac149858",
+              "text": "Eu vou te enviar todo o material primeiro e, só depois que você receber tudo certinho, você faz o Pix, tá? Faz sentido pra você?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "eb931de3-6a48-5b12-bd8f-7dbd60c30633",
+              "text": "Posso te enviar por R$ 19,90?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "03cb5eaf-d206-5255-a94d-da819509d6c8",
+        "type": "custom",
+        "position": {
+          "x": 2448,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_2",
+          "kind": "wait_reply",
+          "timeout_unit": "minutes",
+          "timeout_amount": 10
+        }
+      },
+      {
+        "id": "ecf6b223-a3b1-564c-ba86-d263322f8ea0",
+        "type": "custom",
+        "position": {
+          "x": 3264,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_3",
+          "kind": "wait_reply",
+          "timeout_unit": "days",
+          "timeout_amount": 1
+        }
+      },
+      {
+        "id": "42c0ae73-8947-5f75-8e97-9bd3c192396b",
+        "type": "custom",
+        "position": {
+          "x": 2824,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_4",
+          "kind": "message",
+          "items": [
+            {
+              "id": "m1",
+              "text": "{{primeiro_nome}}, vamos continuar? Qualquer coisa, é só me chamar aqui.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "154db12f-3ff8-58d6-9f28-91350302c1db",
+        "type": "custom",
+        "position": {
+          "x": 4832,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_4",
+          "kind": "wait_reply",
+          "timeout_unit": "minutes",
+          "timeout_amount": 3
+        }
+      },
+      {
+        "id": "190ab80e-bc9e-5d48-9e76-d2480552b086",
+        "type": "custom",
+        "position": {
+          "x": 5208,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_5",
+          "kind": "message",
+          "items": [
+            {
+              "id": "m1",
+              "text": "Combinado? Eu preparei esse material com muito cuidado.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "5e816a3a-dd45-5224-904f-da32b397dc11",
+        "type": "custom",
+        "position": {
+          "x": 5648,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_5",
+          "kind": "wait_reply",
+          "timeout_unit": "minutes",
+          "timeout_amount": 3
+        }
+      },
+      {
+        "id": "2f97e8ca-0ca2-5eea-9d23-5fe6ab1320f9",
+        "type": "custom",
+        "position": {
+          "x": 6464,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_6",
+          "kind": "wait_reply",
+          "timeout_unit": "days",
+          "timeout_amount": 1
+        }
+      },
+      {
+        "id": "59a19b96-0c9b-5bb8-bae6-3b3b907afda6",
+        "type": "custom",
+        "position": {
+          "x": 6024,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_6",
+          "kind": "message",
+          "items": [
+            {
+              "id": "m1",
+              "text": "{{primeiro_nome}}, vamos continuar? Isso faz parte do passo a passo que eu uso no dia a dia.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "d0acfbe7-f64e-588b-ae3a-f2b5d16543ef",
+        "type": "custom",
+        "position": {
+          "x": 6840,
+          "y": 0
+        },
+        "data": {
+          "ref": "acoes_1",
+          "kind": "action",
+          "actions": [
+            {
+              "id": "1274fec9-d0f8-56d5-a967-83fad8b4dce9",
+              "type": "move_column",
+              "column_id": "4ee259b7-9f6d-538d-9915-cb6103306713",
+              "column_name": "Entrega"
+            }
+          ]
+        }
+      },
+      {
+        "id": "8b7ff84e-1b85-54e8-9575-b9efbffbe700",
+        "type": "custom",
+        "position": {
+          "x": 816,
+          "y": 0
+        },
+        "data": {
+          "ref": "acoes_2",
+          "kind": "action",
+          "actions": [
+            {
+              "id": "1274fec9-d0f8-56d5-a967-83fad8b4dce9",
+              "type": "move_column",
+              "column_id": "fe7de032-16ea-5dab-a16a-0a0ece0f3c4c",
+              "column_name": "Novos"
+            }
+          ]
+        }
+      },
+      {
+        "id": "cfed4c7d-c801-5b55-b7a3-26a164728a64",
+        "type": "custom",
+        "position": {
+          "x": 7216,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_7",
+          "kind": "message",
+          "items": [
+            {
+              "id": "eae278d5-21ae-557f-b737-ddae5bffd263",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-8.pdf",
+              "type": "document",
+              "filename": "Material 1"
+            },
+            {
+              "id": "6dd4a479-1dd7-541d-95ad-b2e86127934d",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-9.pdf",
+              "type": "document",
+              "filename": "Material 2"
+            },
+            {
+              "id": "9acfb291-f9a5-59f5-abef-3b78c14759cc",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-10.pdf",
+              "type": "document",
+              "filename": "Material 3"
+            },
+            {
+              "id": "38ef7ab1-d6b8-5f3a-bd56-0ad6e6e5cd94",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-11.pdf",
+              "type": "document",
+              "filename": "Material 4"
+            },
+            {
+              "id": "9313c4e2-2741-560d-9a98-200213f4b81b",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-12.pdf",
+              "type": "document",
+              "filename": "Material 5"
+            },
+            {
+              "id": "c5d39f61-de9b-59ed-a6d6-847ba2cbf124",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-13.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-14.m4a"
+            },
+            {
+              "id": "9b4fd054-a480-5bb1-b675-5df6e3f57dd5",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-15.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-16.m4a"
+            },
+            {
+              "id": "deda5a5f-be97-581c-a8f2-bc5710123be8",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-17.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-18.m4a"
+            },
+            {
+              "id": "ecbfdd21-7a47-543b-b138-ffad80b810da",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-19.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-20.m4a"
+            },
+            {
+              "id": "05278a60-de97-5e86-8bc7-e12f93afd963",
+              "text": "Aqui vai a explicação de como funciona, bem direitinho. Agora só falta você fazer a contribuição para eu te enviar um vídeo bônus mostrando o passo a passo para você.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "4331d1a6-4a52-5bbf-ad47-b886f2937ce8",
+              "text": "CHAVE PIX: *11987654321* (Celular)\nMuita gente me procura com essa mesma situação.\n\nVou mandar a chave sozinha na próxima mensagem para você copiar sem errar.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "691a2100-703a-5da7-8b96-24748393dbd0",
+              "text": "*11987654321*",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "852aa6dc-c4aa-5c70-85b0-510a84febf07",
+        "type": "custom",
+        "position": {
+          "x": 7656,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_7",
+          "kind": "wait_reply",
+          "timeout_unit": "minutes",
+          "timeout_amount": 15
+        }
+      },
+      {
+        "id": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "type": "custom",
+        "position": {
+          "x": 12112,
+          "y": 0
+        },
+        "data": {
+          "ref": "analise_1",
+          "kind": "media_analyzer",
+          "tipos": [
+            "imagem",
+            "pdf"
+          ],
+          "modelo": "",
+          "preset": "pagamento",
+          "confianca": 0.8,
+          "instrucao": "Sua única função é verificar se existe um comprovante de pagamento PIX válido. Não responda ao cliente e não produza explicações.\n\nNão presuma informações ausentes. Uma mensagem dizendo que o cliente pagou não substitui o comprovante. Nunca aprove pagamentos apenas pela aparência da imagem.\n\nRetorne exatamente uma destas saídas:\n\n- positivo: somente quando o documento estiver legível e confirmar todos os requisitos:\n  1. é um comprovante de pagamento PIX;\n  2. o pagamento está concluído, efetivado ou aprovado;\n  3. o valor pago é acima de R$9,00;\n  4. o destinatário ou a chave PIX corresponde ao CNPJ 11.222.333/0001-81 (11222333000181) ou a EMPRESA EXEMPLO LTDA - ME.\n\n\n- negativo: quando qualquer requisito estiver ausente, ilegível, divergente ou quando a mensagem não contiver um comprovante válido.",
+          "webhook_url": "",
+          "webhook_quando": "sim",
+          "rastreio_integration_id": "874a7119-fa47-557a-b39d-cf7f8f8bbf65"
+        }
+      },
+      {
+        "id": "b37f3f55-4fac-5a99-b3fa-f230964f6a21",
+        "type": "custom",
+        "position": {
+          "x": 13744,
+          "y": 0
+        },
+        "data": {
+          "ref": "acoes_3",
+          "kind": "action",
+          "actions": [
+            {
+              "id": "78259119-5a21-5118-9bbf-80b888c48473",
+              "type": "move_column",
+              "column_id": "d6bd5b6f-9ca8-5412-ab19-6a880db3fb1b",
+              "column_name": "Cliente"
+            },
+            {
+              "id": "011b675b-8658-567c-9192-6a071419b1dc",
+              "type": "add_tag",
+              "tag_id": "3ab6d4a6-5a92-5082-b401-4b7475608397",
+              "tag_name": "Comprou Oferta Principal"
+            }
+          ]
+        }
+      },
+      {
+        "id": "919db752-943c-5e19-8220-4169bacd478b",
+        "type": "custom",
+        "position": {
+          "x": 13304,
+          "y": 251
+        },
+        "data": {
+          "ref": "mensagem_9",
+          "kind": "message",
+          "items": [
+            {
+              "id": "72f980b2-ea7f-5bbb-9e24-10f26477c03e",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-21.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-22.m4a"
+            },
+            {
+              "id": "fff7e030-9439-50e2-8bbb-6966c6759f4b",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-23.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-24.m4a"
+            },
+            {
+              "id": "67072b53-84f2-54f4-8553-4e35d5ca3a06",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-25.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-26.m4a"
+            },
+            {
+              "id": "09a5cbec-85e7-5305-9f15-90a6fdb97674",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-27.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-28.m4a"
+            },
+            {
+              "id": "m1",
+              "text": "Muito obrigada! Eu também já passei por isso e sei como é. Presta atenção nesse detalhe, que ele faz diferença.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "6fe64e16-03c3-5428-8807-588de133239c",
+              "text": "Vai com calma e segue a ordem que eu te passei. É um link do YouTube, mas pode ficar tranquila... só você terá acesso a ele, e o vídeo não vai desaparecer, tá?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "bdc1229f-ff46-5882-8f78-795a2c1b93ee",
+              "text": "https://youtu.be/VIDEO_EXEMPLO",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "d248e61a-06f7-56a5-b9e2-5d0d44b3d2c3",
+              "text": "Olha, eu criei um grupo no WhatsApp onde, todos os dias, vou compartilhar várias dicas de autocuidado e resultado.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "36d69155-7396-5b19-b35a-829aa5831159",
+              "text": "https://chat.whatsapp.com/GRUPO_EXEMPLO",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "e4f2fd8b-3e4e-5948-9231-408af8402ada",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-29.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-30.m4a"
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "893b0a9b-c74a-589c-92c7-4f148fd317ce",
+        "type": "custom",
+        "position": {
+          "x": 8032,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_10",
+          "kind": "message",
+          "items": [
+            {
+              "id": "8a348b8b-daa5-56a2-891e-8c68888f7768",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-31.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-32.m4a"
+            },
+            {
+              "id": "1efba4ff-9da7-5c99-be10-21059d2529cf",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-33.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-34.m4a"
+            },
+            {
+              "id": "m1",
+              "text": "Oi, {{primeiro_nome}}. Vi que o Pix ainda não foi confirmado. A chave Pix é *11987654321* (Celular), em nome de EMPRESA EXEMPLO LTDA - ME.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "b914c4aa-1fbe-596e-8a99-80cd7044d5ad",
+              "text": "*11987654321*",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "122f2a8a-714b-548f-9ecc-4424d2ae01fe",
+        "type": "custom",
+        "position": {
+          "x": 11296,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_11",
+          "kind": "message",
+          "items": [
+            {
+              "id": "7fe8e028-9e31-5148-bc8c-57f3baa3a4c8",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-35.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-36.m4a"
+            },
+            {
+              "id": "m1",
+              "text": "{{primeiro_nome}}, eu entendo que talvez agora você não esteja em um momento tão confortável financeiramente, então pensei em uma forma de facilitar para você.\n\nConsigo manter todo o material que já te enviei e liberar também a aula bônus por apenas R$ 9,90.\n\nA chave Pix é *11987654321* (Celular), em nome de EMPRESA EXEMPLO LTDA - ME. Se esse valor ficar mais tranquilo para você, é só me mandar o comprovante aqui.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "6ddd3d42-70a6-50a2-863c-070761ddd2af",
+        "type": "custom",
+        "position": {
+          "x": 10920,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_9",
+          "kind": "wait_reply",
+          "timeout_unit": "hours",
+          "timeout_amount": 1
+        }
+      },
+      {
+        "id": "a9cb6f51-7984-5ae5-af59-d8fd910e7588",
+        "type": "custom",
+        "position": {
+          "x": 11736,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_10",
+          "kind": "wait_reply",
+          "timeout_unit": "hours",
+          "timeout_amount": 1
+        }
+      },
+      {
+        "id": "d9ea8a7d-a71b-5c48-a574-9049c7ab8b5d",
+        "type": "custom",
+        "position": {
+          "x": 12488,
+          "y": 218
+        },
+        "data": {
+          "ref": "mensagem_12",
+          "kind": "message",
+          "items": [
+            {
+              "id": "m1",
+              "text": "Qualquer coisa, é só me chamar aqui. Vou continuar aguardando o seu comprovante de pagamento para liberar a aula bônus para você...",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "8d7224d0-6b99-57ab-9b1c-756ee76e69d3",
+        "type": "custom",
+        "position": {
+          "x": 13304,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_11",
+          "kind": "wait_reply",
+          "timeout_unit": "days",
+          "timeout_amount": 1
+        }
+      },
+      {
+        "id": "20029330-769c-5559-be87-b5e27871bd35",
+        "type": "custom",
+        "position": {
+          "x": 12928,
+          "y": 0
+        },
+        "data": {
+          "ref": "analise_2",
+          "kind": "media_analyzer",
+          "tipos": [
+            "imagem",
+            "pdf"
+          ],
+          "modelo": "",
+          "preset": "pagamento",
+          "confianca": 0.8,
+          "instrucao": "Sua única função é verificar se existe um comprovante de pagamento PIX válido. Não responda ao cliente e não produza explicações.\n\nNão presuma informações ausentes. Uma mensagem dizendo que o cliente pagou não substitui o comprovante. Nunca aprove pagamentos apenas pela aparência da imagem.\n\nRetorne exatamente uma destas saídas:\n\n- positivo: somente quando o documento estiver legível e confirmar todos os requisitos:\n  1. é um comprovante de pagamento PIX;\n  2. o pagamento está concluído, efetivado ou aprovado;\n  3. o valor pago é acima de R$9,00;\n  4. o destinatário ou a chave PIX corresponde ao CNPJ 11.222.333/0001-81 (11222333000181) ou a EMPRESA EXEMPLO LTDA - ME.\n\n\n- negativo: quando qualquer requisito estiver ausente, ilegível, divergente ou quando a mensagem não contiver um comprovante válido.",
+          "webhook_url": "",
+          "webhook_quando": "sim",
+          "rastreio_integration_id": "874a7119-fa47-557a-b39d-cf7f8f8bbf65"
+        }
+      },
+      {
+        "id": "662b23a1-57ab-561e-9a4c-3bd4374fa6e3",
+        "type": "custom",
+        "position": {
+          "x": 440,
+          "y": 0
+        },
+        "data": {
+          "ref": "uma_vez_1",
+          "kind": "once",
+          "period": ""
+        }
+      },
+      {
+        "id": "ea60cfb9-d755-5b6b-aa1c-9c4a034b3bf2",
+        "type": "custom",
+        "position": {
+          "x": 816,
+          "y": 202
+        },
+        "data": {
+          "kind": "end"
+        }
+      },
+      {
+        "id": "2db118e7-48a2-510d-804e-e9bc3a592d4c",
+        "type": "custom",
+        "position": {
+          "x": 6840,
+          "y": 202
+        },
+        "data": {
+          "kind": "end"
+        }
+      },
+      {
+        "id": "2a277c1c-eab5-55df-8f5e-f0619117be25",
+        "type": "custom",
+        "position": {
+          "x": 12112,
+          "y": 267
+        },
+        "data": {
+          "kind": "end"
+        }
+      },
+      {
+        "id": "a1749a62-e68e-5242-a52d-6d1e21bae496",
+        "type": "custom",
+        "position": {
+          "x": 12928,
+          "y": 267
+        },
+        "data": {
+          "kind": "end"
+        }
+      },
+      {
+        "id": "b651c735-da74-5c11-a769-1d42e6e90a84",
+        "type": "custom",
+        "position": {
+          "x": 3640,
+          "y": 202
+        },
+        "data": {
+          "kind": "end"
+        }
+      },
+      {
+        "id": "6ab0b67c-2369-53f5-b77c-f87575367e44",
+        "type": "custom",
+        "position": {
+          "x": 13304,
+          "y": 1487
+        },
+        "data": {
+          "ref": "pixel_1",
+          "kind": "meta_pixel",
+          "moeda": "BRL",
+          "valor": "{{analise_2.dados.valor}}",
+          "evento": "Purchase",
+          "pixel_id": "9ba094e7-e9a1-5b4e-938f-311977ab6b58",
+          "pixel_nome": "Narradora X Event Data"
+        }
+      },
+      {
+        "id": "2ec9b7ef-704b-5c8d-9bb3-13fe723c3d89",
+        "type": "custom",
+        "position": {
+          "x": 12488,
+          "y": 0
+        },
+        "data": {
+          "ref": "pixel_2",
+          "kind": "meta_pixel",
+          "moeda": "BRL",
+          "valor": "{{analise_1.dados.valor}}",
+          "evento": "Purchase",
+          "pixel_id": "9ba094e7-e9a1-5b4e-938f-311977ab6b58",
+          "pixel_nome": "Narradora X Event Data"
+        }
+      },
+      {
+        "id": "c717115d-12f5-5c83-8bfa-c3a3a31700da",
+        "type": "custom",
+        "position": {
+          "x": 8472,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_12",
+          "kind": "wait_reply",
+          "timeout_unit": "minutes",
+          "timeout_amount": 15
+        }
+      },
+      {
+        "id": "1b9dea81-0c40-5257-bc78-58d59c8b1fd6",
+        "type": "custom",
+        "position": {
+          "x": 8848,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_13",
+          "kind": "message",
+          "items": [
+            {
+              "id": "053388f1-50bd-59f1-ba07-21c00f0e309c",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-37.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-38.m4a"
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "83332266-6e57-5fea-92c1-9dc8506f89c9",
+        "type": "custom",
+        "position": {
+          "x": 9288,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_13",
+          "kind": "wait_reply",
+          "timeout_unit": "minutes",
+          "timeout_amount": 15
+        }
+      },
+      {
+        "id": "c21565d4-1a3d-5aff-ba78-c4623b7a5475",
+        "type": "custom",
+        "position": {
+          "x": 9664,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_14",
+          "kind": "message",
+          "items": [
+            {
+              "id": "c9d4411f-ba4c-54f5-96a5-03ee1c7f29ad",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-39.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-40.m4a"
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "c8d49a87-a3d8-5814-92f1-4d00c51578e1",
+        "type": "custom",
+        "position": {
+          "x": 10104,
+          "y": 0
+        },
+        "data": {
+          "ref": "resposta_14",
+          "kind": "wait_reply",
+          "timeout_unit": "minutes",
+          "timeout_amount": 30
+        }
+      },
+      {
+        "id": "324fc6a1-7a6a-51b4-a96a-f333eecc0f6a",
+        "type": "custom",
+        "position": {
+          "x": 10480,
+          "y": 0
+        },
+        "data": {
+          "ref": "mensagem_15",
+          "kind": "message",
+          "items": [
+            {
+              "id": "87769057-b5c0-50ac-96b9-e1fc2b6a096a",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-41.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-42.m4a"
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "730795d9-a5e8-563e-8eeb-64e81720e624",
+        "type": "custom",
+        "position": {
+          "x": 3640,
+          "y": 0
+        },
+        "data": {
+          "ref": "acoes_7",
+          "kind": "action",
+          "actions": [
+            {
+              "id": "4b725fde-79f6-5e18-a783-09652750dd2d",
+              "type": "move_column",
+              "column_id": "c81e3468-65b1-5ad1-ae4a-bf1ec69394ac",
+              "column_name": "Combinado"
+            }
+          ]
+        }
+      },
+      {
+        "id": "f7626f87-dc66-5320-90b9-521dfb7f8f49",
+        "type": "custom",
+        "position": {
+          "x": 4392,
+          "y": 873
+        },
+        "data": {
+          "ref": "mensagem_30",
+          "kind": "message",
+          "items": [
+            {
+              "id": "278c240c-337e-5bd0-b5d5-35b9f36bbc59",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-43.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-44.m4a"
+            },
+            {
+              "id": "91949e90-98c7-571b-b754-650790abce6d",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-45.png",
+              "type": "image"
+            },
+            {
+              "id": "m1",
+              "text": "Eu preparei esse material com muito cuidado.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "5111eac2-3d33-5b71-9c0c-f0b6ac149858",
+              "text": "Eu vou te enviar todo o material primeiro e, só depois que você receber tudo certinho, você faz o Pix, tá? Você quer ver como é?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "eb931de3-6a48-5b12-bd8f-7dbd60c30633",
+              "text": "Posso te enviar por R$ 29,90?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "3e5c65b7-e990-5058-8149-2fc917b7fc2b",
+        "type": "custom",
+        "position": {
+          "x": 4016,
+          "y": 0
+        },
+        "data": {
+          "ref": "sorteio_5",
+          "kind": "random",
+          "branches": [
+            {
+              "id": "a",
+              "label": "A",
+              "weight": 25
+            },
+            {
+              "id": "b",
+              "label": "B",
+              "weight": 25
+            },
+            {
+              "id": "6e113b3d-a1b6-5355-9a86-29ecb00a67a0",
+              "label": "C",
+              "weight": 25
+            },
+            {
+              "id": "ffee55c5-f47f-55fb-9681-c7bf99aa690f",
+              "label": "D",
+              "weight": 25
+            }
+          ],
+          "medir_por": "venda",
+          "random_every_time": false
+        }
+      },
+      {
+        "id": "fafb0cd9-229e-5aa8-a1f0-c529edd467a6",
+        "type": "custom",
+        "position": {
+          "x": 4392,
+          "y": 1717
+        },
+        "data": {
+          "ref": "mensagem_31",
+          "kind": "message",
+          "items": [
+            {
+              "id": "278c240c-337e-5bd0-b5d5-35b9f36bbc59",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-46.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-47.m4a"
+            },
+            {
+              "id": "91949e90-98c7-571b-b754-650790abce6d",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-48.png",
+              "type": "image"
+            },
+            {
+              "id": "m1",
+              "text": "Isso faz parte do passo a passo que eu uso no dia a dia.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "5111eac2-3d33-5b71-9c0c-f0b6ac149858",
+              "text": "Eu vou te enviar todo o material primeiro e, só depois que você receber tudo certinho, você faz o Pix, tá? Posso te contar uma coisa?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "eb931de3-6a48-5b12-bd8f-7dbd60c30633",
+              "text": "Posso te enviar por R$ 39,90?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      },
+      {
+        "id": "ef7ee8db-7710-5436-94c9-3cbebaa76162",
+        "type": "custom",
+        "position": {
+          "x": 4392,
+          "y": 2561
+        },
+        "data": {
+          "ref": "mensagem_32",
+          "kind": "message",
+          "items": [
+            {
+              "id": "278c240c-337e-5bd0-b5d5-35b9f36bbc59",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-49.ogg",
+              "type": "audio",
+              "gravado": true,
+              "url_alternativa": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-50.m4a"
+            },
+            {
+              "id": "91949e90-98c7-571b-b754-650790abce6d",
+              "url": "https://seu-projeto.supabase.co/storage/v1/object/public/meta-cdn/exemplo/midia-51.png",
+              "type": "image"
+            },
+            {
+              "id": "m1",
+              "text": "Aqui vai a explicação de como funciona, bem direitinho.",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "5111eac2-3d33-5b71-9c0c-f0b6ac149858",
+              "text": "Eu vou te enviar todo o material primeiro e, só depois que você receber tudo certinho, você faz o Pix, tá? Faz sentido pra você?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            },
+            {
+              "id": "eb931de3-6a48-5b12-bd8f-7dbd60c30633",
+              "text": "Posso te enviar por R$ 49,90?",
+              "type": "text",
+              "buttons": [],
+              "digitando_segundos": 3
+            }
+          ],
+          "quickReplies": [],
+          "previa_recolhida": false
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "c76b1b48-4da2-5ed2-8874-2cf31db9bf49",
+        "source": "73e3c94b-1a79-59ed-86c7-cb8afb52bad3",
+        "target": "ca813a60-a679-50dc-8d0a-57a0fc280c2b",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__ca813a60-a679-50dc-8d0a-57a0fc280c2btimeout-1ac0645e-25fd-58db-ab6a-b12043ee3a25",
+        "source": "ca813a60-a679-50dc-8d0a-57a0fc280c2b",
+        "target": "1ac0645e-25fd-58db-ab6a-b12043ee3a25",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__1ac0645e-25fd-58db-ab6a-b12043ee3a25default-03cb5eaf-d206-5255-a94d-da819509d6c8",
+        "source": "1ac0645e-25fd-58db-ab6a-b12043ee3a25",
+        "target": "03cb5eaf-d206-5255-a94d-da819509d6c8",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__03cb5eaf-d206-5255-a94d-da819509d6c8timeout-42c0ae73-8947-5f75-8e97-9bd3c192396b",
+        "source": "03cb5eaf-d206-5255-a94d-da819509d6c8",
+        "target": "42c0ae73-8947-5f75-8e97-9bd3c192396b",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__42c0ae73-8947-5f75-8e97-9bd3c192396bdefault-ecf6b223-a3b1-564c-ba86-d263322f8ea0",
+        "source": "42c0ae73-8947-5f75-8e97-9bd3c192396b",
+        "target": "ecf6b223-a3b1-564c-ba86-d263322f8ea0",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__084dc7c1-65a8-5e11-94cf-6cdce04e642cdefault-154db12f-3ff8-58d6-9f28-91350302c1db",
+        "source": "084dc7c1-65a8-5e11-94cf-6cdce04e642c",
+        "target": "154db12f-3ff8-58d6-9f28-91350302c1db",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__154db12f-3ff8-58d6-9f28-91350302c1dbtimeout-190ab80e-bc9e-5d48-9e76-d2480552b086",
+        "source": "154db12f-3ff8-58d6-9f28-91350302c1db",
+        "target": "190ab80e-bc9e-5d48-9e76-d2480552b086",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__190ab80e-bc9e-5d48-9e76-d2480552b086default-5e816a3a-dd45-5224-904f-da32b397dc11",
+        "source": "190ab80e-bc9e-5d48-9e76-d2480552b086",
+        "target": "5e816a3a-dd45-5224-904f-da32b397dc11",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__59a19b96-0c9b-5bb8-bae6-3b3b907afda6default-2f97e8ca-0ca2-5eea-9d23-5fe6ab1320f9",
+        "source": "59a19b96-0c9b-5bb8-bae6-3b3b907afda6",
+        "target": "2f97e8ca-0ca2-5eea-9d23-5fe6ab1320f9",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__5e816a3a-dd45-5224-904f-da32b397dc11timeout-59a19b96-0c9b-5bb8-bae6-3b3b907afda6",
+        "source": "5e816a3a-dd45-5224-904f-da32b397dc11",
+        "target": "59a19b96-0c9b-5bb8-bae6-3b3b907afda6",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__8b7ff84e-1b85-54e8-9575-b9efbffbe700default-73e3c94b-1a79-59ed-86c7-cb8afb52bad3",
+        "source": "8b7ff84e-1b85-54e8-9575-b9efbffbe700",
+        "target": "73e3c94b-1a79-59ed-86c7-cb8afb52bad3",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__154db12f-3ff8-58d6-9f28-91350302c1dbreplied-d0acfbe7-f64e-588b-ae3a-f2b5d16543ef",
+        "source": "154db12f-3ff8-58d6-9f28-91350302c1db",
+        "target": "d0acfbe7-f64e-588b-ae3a-f2b5d16543ef",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__5e816a3a-dd45-5224-904f-da32b397dc11replied-d0acfbe7-f64e-588b-ae3a-f2b5d16543ef",
+        "source": "5e816a3a-dd45-5224-904f-da32b397dc11",
+        "target": "d0acfbe7-f64e-588b-ae3a-f2b5d16543ef",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__2f97e8ca-0ca2-5eea-9d23-5fe6ab1320f9replied-d0acfbe7-f64e-588b-ae3a-f2b5d16543ef",
+        "source": "2f97e8ca-0ca2-5eea-9d23-5fe6ab1320f9",
+        "target": "d0acfbe7-f64e-588b-ae3a-f2b5d16543ef",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__cfed4c7d-c801-5b55-b7a3-26a164728a64default-852aa6dc-c4aa-5c70-85b0-510a84febf07",
+        "source": "cfed4c7d-c801-5b55-b7a3-26a164728a64",
+        "target": "852aa6dc-c4aa-5c70-85b0-510a84febf07",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__6ddd3d42-70a6-50a2-863c-070761ddd2afreplied-38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "source": "6ddd3d42-70a6-50a2-863c-070761ddd2af",
+        "target": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__6ddd3d42-70a6-50a2-863c-070761ddd2aftimeout-122f2a8a-714b-548f-9ecc-4424d2ae01fe",
+        "source": "6ddd3d42-70a6-50a2-863c-070761ddd2af",
+        "target": "122f2a8a-714b-548f-9ecc-4424d2ae01fe",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__122f2a8a-714b-548f-9ecc-4424d2ae01fedefault-a9cb6f51-7984-5ae5-af59-d8fd910e7588",
+        "source": "122f2a8a-714b-548f-9ecc-4424d2ae01fe",
+        "target": "a9cb6f51-7984-5ae5-af59-d8fd910e7588",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__a9cb6f51-7984-5ae5-af59-d8fd910e7588replied-38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "source": "a9cb6f51-7984-5ae5-af59-d8fd910e7588",
+        "target": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "24542531-3184-5743-99b1-60be5fc7e45a",
+        "source": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "target": "d9ea8a7d-a71b-5c48-a574-9049c7ab8b5d",
+        "sourceHandle": "nao",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__d9ea8a7d-a71b-5c48-a574-9049c7ab8b5ddefault-8d7224d0-6b99-57ab-9b1c-756ee76e69d3",
+        "source": "d9ea8a7d-a71b-5c48-a574-9049c7ab8b5d",
+        "target": "8d7224d0-6b99-57ab-9b1c-756ee76e69d3",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__8d7224d0-6b99-57ab-9b1c-756ee76e69d3replied-20029330-769c-5559-be87-b5e27871bd35",
+        "source": "8d7224d0-6b99-57ab-9b1c-756ee76e69d3",
+        "target": "20029330-769c-5559-be87-b5e27871bd35",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "fd1e216d-397c-576e-b953-1473f21e7feb",
+        "source": "662b23a1-57ab-561e-9a4c-3bd4374fa6e3",
+        "target": "8b7ff84e-1b85-54e8-9575-b9efbffbe700",
+        "sourceHandle": "first",
+        "targetHandle": null
+      },
+      {
+        "id": "2d703d55-f1a5-59ea-bdf5-5e82f7a32802",
+        "source": "662b23a1-57ab-561e-9a4c-3bd4374fa6e3",
+        "target": "ea60cfb9-d755-5b6b-aa1c-9c4a034b3bf2",
+        "sourceHandle": "repeat",
+        "targetHandle": null
+      },
+      {
+        "id": "d161809f-6843-514e-870f-57f3316a5774",
+        "source": "2f97e8ca-0ca2-5eea-9d23-5fe6ab1320f9",
+        "target": "2db118e7-48a2-510d-804e-e9bc3a592d4c",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "09065d6c-76b6-5e88-a27f-0f45814c19e5",
+        "source": "a9cb6f51-7984-5ae5-af59-d8fd910e7588",
+        "target": "2a277c1c-eab5-55df-8f5e-f0619117be25",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "ca45663f-b121-5995-8815-deb43541b993",
+        "source": "8d7224d0-6b99-57ab-9b1c-756ee76e69d3",
+        "target": "a1749a62-e68e-5242-a52d-6d1e21bae496",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "ab55dcff-c633-5e31-a0e6-280c08df28e7",
+        "source": "ecf6b223-a3b1-564c-ba86-d263322f8ea0",
+        "target": "b651c735-da74-5c11-a769-1d42e6e90a84",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__38f5097a-a5a1-5769-b991-0aee8f51f6e3sim-919db752-943c-5e19-8220-4169bacd478b",
+        "source": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "target": "919db752-943c-5e19-8220-4169bacd478b",
+        "sourceHandle": "sim",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__20029330-769c-5559-be87-b5e27871bd35sim-919db752-943c-5e19-8220-4169bacd478b",
+        "source": "20029330-769c-5559-be87-b5e27871bd35",
+        "target": "919db752-943c-5e19-8220-4169bacd478b",
+        "sourceHandle": "sim",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__919db752-943c-5e19-8220-4169bacd478bdefault-b37f3f55-4fac-5a99-b3fa-f230964f6a21",
+        "source": "919db752-943c-5e19-8220-4169bacd478b",
+        "target": "b37f3f55-4fac-5a99-b3fa-f230964f6a21",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "d149968a-6fc9-5982-9177-75807fec9a5b",
+        "source": "20029330-769c-5559-be87-b5e27871bd35",
+        "target": "6ab0b67c-2369-53f5-b77c-f87575367e44",
+        "sourceHandle": "sim",
+        "targetHandle": null
+      },
+      {
+        "id": "df0e3229-bce9-5d3d-953c-26c798056e4a",
+        "source": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "target": "2ec9b7ef-704b-5c8d-9bb3-13fe723c3d89",
+        "sourceHandle": "sim",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__852aa6dc-c4aa-5c70-85b0-510a84febf07replied-38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "source": "852aa6dc-c4aa-5c70-85b0-510a84febf07",
+        "target": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__852aa6dc-c4aa-5c70-85b0-510a84febf07timeout-893b0a9b-c74a-589c-92c7-4f148fd317ce",
+        "source": "852aa6dc-c4aa-5c70-85b0-510a84febf07",
+        "target": "893b0a9b-c74a-589c-92c7-4f148fd317ce",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "f06a82bb-0a56-50c9-97a8-d36accc6f209",
+        "source": "893b0a9b-c74a-589c-92c7-4f148fd317ce",
+        "target": "c717115d-12f5-5c83-8bfa-c3a3a31700da",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "847e89b8-93a3-56a0-ac33-a361c23aeae4",
+        "source": "c717115d-12f5-5c83-8bfa-c3a3a31700da",
+        "target": "1b9dea81-0c40-5257-bc78-58d59c8b1fd6",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__c717115d-12f5-5c83-8bfa-c3a3a31700dareplied-38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "source": "c717115d-12f5-5c83-8bfa-c3a3a31700da",
+        "target": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "8b251940-728e-5895-8579-f8bc9fd7d841",
+        "source": "1b9dea81-0c40-5257-bc78-58d59c8b1fd6",
+        "target": "83332266-6e57-5fea-92c1-9dc8506f89c9",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "6416871e-c892-58c3-a21e-788dc86f479a",
+        "source": "83332266-6e57-5fea-92c1-9dc8506f89c9",
+        "target": "c21565d4-1a3d-5aff-ba78-c4623b7a5475",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__83332266-6e57-5fea-92c1-9dc8506f89c9replied-38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "source": "83332266-6e57-5fea-92c1-9dc8506f89c9",
+        "target": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "555f0e13-4626-5399-b30c-6772689cb482",
+        "source": "c21565d4-1a3d-5aff-ba78-c4623b7a5475",
+        "target": "c8d49a87-a3d8-5814-92f1-4d00c51578e1",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "08b6b2a8-d569-5c6c-a1b6-76ee7e24ed02",
+        "source": "c8d49a87-a3d8-5814-92f1-4d00c51578e1",
+        "target": "324fc6a1-7a6a-51b4-a96a-f333eecc0f6a",
+        "sourceHandle": "timeout",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__c8d49a87-a3d8-5814-92f1-4d00c51578e1replied-38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "source": "c8d49a87-a3d8-5814-92f1-4d00c51578e1",
+        "target": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__324fc6a1-7a6a-51b4-a96a-f333eecc0f6adefault-6ddd3d42-70a6-50a2-863c-070761ddd2af",
+        "source": "324fc6a1-7a6a-51b4-a96a-f333eecc0f6a",
+        "target": "6ddd3d42-70a6-50a2-863c-070761ddd2af",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__triggert1-662b23a1-57ab-561e-9a4c-3bd4374fa6e3",
+        "source": "trigger",
+        "target": "662b23a1-57ab-561e-9a4c-3bd4374fa6e3",
+        "sourceHandle": "t1",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__20029330-769c-5559-be87-b5e27871bd35nao-8d7224d0-6b99-57ab-9b1c-756ee76e69d3",
+        "source": "20029330-769c-5559-be87-b5e27871bd35",
+        "target": "8d7224d0-6b99-57ab-9b1c-756ee76e69d3",
+        "sourceHandle": "nao",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__triggera9af1ef5-9ad6-50f5-b7ff-4c74d28ed7cf-38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "source": "trigger",
+        "target": "38f5097a-a5a1-5769-b991-0aee8f51f6e3",
+        "sourceHandle": "a9af1ef5-9ad6-50f5-b7ff-4c74d28ed7cf",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__d0acfbe7-f64e-588b-ae3a-f2b5d16543efdefault-cfed4c7d-c801-5b55-b7a3-26a164728a64",
+        "source": "d0acfbe7-f64e-588b-ae3a-f2b5d16543ef",
+        "target": "cfed4c7d-c801-5b55-b7a3-26a164728a64",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "6c9d24cf-9c72-54b7-8780-3f8ba8536a1b",
+        "source": "ecf6b223-a3b1-564c-ba86-d263322f8ea0",
+        "target": "730795d9-a5e8-563e-8eeb-64e81720e624",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__03cb5eaf-d206-5255-a94d-da819509d6c8replied-730795d9-a5e8-563e-8eeb-64e81720e624",
+        "source": "03cb5eaf-d206-5255-a94d-da819509d6c8",
+        "target": "730795d9-a5e8-563e-8eeb-64e81720e624",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__ca813a60-a679-50dc-8d0a-57a0fc280c2breplied-730795d9-a5e8-563e-8eeb-64e81720e624",
+        "source": "ca813a60-a679-50dc-8d0a-57a0fc280c2b",
+        "target": "730795d9-a5e8-563e-8eeb-64e81720e624",
+        "sourceHandle": "replied",
+        "targetHandle": null
+      },
+      {
+        "id": "beddee1a-3c65-5c2f-8e09-9d0e32904cd2",
+        "source": "730795d9-a5e8-563e-8eeb-64e81720e624",
+        "target": "3e5c65b7-e990-5058-8149-2fc917b7fc2b",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "368bd148-64a3-5753-b935-a89963df0148",
+        "source": "3e5c65b7-e990-5058-8149-2fc917b7fc2b",
+        "target": "084dc7c1-65a8-5e11-94cf-6cdce04e642c",
+        "sourceHandle": "a",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__3e5c65b7-e990-5058-8149-2fc917b7fc2bb-f7626f87-dc66-5320-90b9-521dfb7f8f49",
+        "source": "3e5c65b7-e990-5058-8149-2fc917b7fc2b",
+        "target": "f7626f87-dc66-5320-90b9-521dfb7f8f49",
+        "sourceHandle": "b",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__f7626f87-dc66-5320-90b9-521dfb7f8f49default-154db12f-3ff8-58d6-9f28-91350302c1db",
+        "source": "f7626f87-dc66-5320-90b9-521dfb7f8f49",
+        "target": "154db12f-3ff8-58d6-9f28-91350302c1db",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__3e5c65b7-e990-5058-8149-2fc917b7fc2b6e113b3d-a1b6-5355-9a86-29ecb00a67a0-ef7ee8db-7710-5436-94c9-3cbebaa76162",
+        "source": "3e5c65b7-e990-5058-8149-2fc917b7fc2b",
+        "target": "ef7ee8db-7710-5436-94c9-3cbebaa76162",
+        "sourceHandle": "6e113b3d-a1b6-5355-9a86-29ecb00a67a0",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__3e5c65b7-e990-5058-8149-2fc917b7fc2bffee55c5-f47f-55fb-9681-c7bf99aa690f-fafb0cd9-229e-5aa8-a1f0-c529edd467a6",
+        "source": "3e5c65b7-e990-5058-8149-2fc917b7fc2b",
+        "target": "fafb0cd9-229e-5aa8-a1f0-c529edd467a6",
+        "sourceHandle": "ffee55c5-f47f-55fb-9681-c7bf99aa690f",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__fafb0cd9-229e-5aa8-a1f0-c529edd467a6default-154db12f-3ff8-58d6-9f28-91350302c1db",
+        "source": "fafb0cd9-229e-5aa8-a1f0-c529edd467a6",
+        "target": "154db12f-3ff8-58d6-9f28-91350302c1db",
+        "sourceHandle": "default",
+        "targetHandle": null
+      },
+      {
+        "id": "xy-edge__ef7ee8db-7710-5436-94c9-3cbebaa76162default-154db12f-3ff8-58d6-9f28-91350302c1db",
+        "source": "ef7ee8db-7710-5436-94c9-3cbebaa76162",
+        "target": "154db12f-3ff8-58d6-9f28-91350302c1db",
+        "sourceHandle": "default",
+        "targetHandle": null
+      }
+    ]
+  },
+  "dependencias": [
+    {
+      "tipo": "tag",
+      "id": "3ab6d4a6-5a92-5082-b401-4b7475608397",
+      "nome": "Comprou Oferta Principal"
+    },
+    {
+      "tipo": "etapa",
+      "id": "fe7de032-16ea-5dab-a16a-0a0ece0f3c4c",
+      "nome": "Apresentação",
+      "funil": "Método X"
+    },
+    {
+      "tipo": "etapa",
+      "id": "c81e3468-65b1-5ad1-ae4a-bf1ec69394ac",
+      "nome": "Combinado",
+      "funil": "Método X"
+    },
+    {
+      "tipo": "etapa",
+      "id": "4ee259b7-9f6d-538d-9915-cb6103306713",
+      "nome": "Entrega",
+      "funil": "Método X"
+    },
+    {
+      "tipo": "etapa",
+      "id": "d6bd5b6f-9ca8-5412-ab19-6a880db3fb1b",
+      "nome": "Pagou - Front",
+      "funil": "Método X"
+    },
+    {
+      "tipo": "pixel",
+      "id": "9ba094e7-e9a1-5b4e-938f-311977ab6b58",
+      "nome": "Narradora X Event Data"
+    },
+    {
+      "tipo": "integracao",
+      "id": "874a7119-fa47-557a-b39d-cf7f8f8bbf65",
+      "nome": "Análise de mídia: Método X"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "_leia": "Lista de produção de mídia de um workflow aprovado. Fica em macawchat-funnels/output/{slug}/producao.json. O rascunho sai do scripts/extrair-producao.mjs (lê o WORKFLOW-ZAP-{SLUG}-v{N}.md aprovado) e o media-producer completa. Os ids são os mesmos midia_id do flow-spec.json. gen-audios.mjs só gera áudio com final: true. gen-images.mjs só gera imagem com gerar: true e nunca de uso autoridade/prova/depoimento. build-ebooks.mjs diagrama os ebooks com o design system de design-system/.",
+  "slug": "{slug}",
+  "idioma": {
+    "nome": "{Idioma, ex. Espanhol}",
+    "pais": "{País principal do público, ex. México}",
+    "codigo": "{BCP-47 com o país, ex. es-MX · padrão pt-BR}",
+    "iso": "{ex. es}",
+    "_leia": "Vem da linha Idioma · do workflow (extrair-producao.mjs). Define o language_code do ElevenLabs, a voz com o sotaque do país (por_idioma.{codigo}), o idioma do Scribe na revisão e o <html lang> dos ebooks (regra 48)."
+  },
+  "narrador": "{Nome do narrador, como assina os ebooks}",
+  "rotulos": {
+    "sumario": "{título do sumário dos ebooks no idioma do lead · obrigatório fora do português; em pt fica O que tem aqui}"
+  },
+  "voz": {
+    "genero": "feminino | masculino (escolhe a voz em data/vozes-elevenlabs.json)",
+    "voice_id": "",
+    "_ajustes": "modelo, stability, similarity_boost, style, speed, clone_strength e language_code vêm do padrão de data/vozes-elevenlabs.json (eleven_v4). Ponha aqui só o que mudar neste workflow. language_code: voz.language_code explícito > idioma.iso > padrão. Voz: voz.voice_id > por_idioma.{iso}.{genero} > voz do gênero."
+  },
+  "audios": [
+    {
+      "id": "A01",
+      "bloco": "e1_conexao_a",
+      "titulo": "Quem eu sou",
+      "direcao": "calma, pausada",
+      "segundos": 40,
+      "texto": "A fala inteira, exatamente como o ElevenLabs vai ler. Número e valor por extenso. Sem variável.",
+      "final": true
+    }
+  ],
+  "imagens": [
+    {
+      "id": "C-D01",
+      "uso": "capa",
+      "gerar": true,
+      "proporcao": "3:4",
+      "onde": "capa do ebook D01",
+      "prompt": "Book cover illustration, no text, no letters. {cena do tema}, {estilo do design system}, {paleta do design system}, generous empty space in the lower third for a title. Vertical composition."
+    },
+    {
+      "id": "E-D01-1",
+      "uso": "ilustracao",
+      "gerar": true,
+      "proporcao": "4:3",
+      "onde": "ebook D01, capítulo 2",
+      "prompt": "Clean editorial illustration, no text. {o passo que a imagem explica}, {estilo}, {paleta}."
+    },
+    {
+      "id": "I01",
+      "uso": "autoridade",
+      "gerar": false,
+      "bloco": "E3",
+      "pedido": "Foto real do especialista (pedido da seção 7). Nunca gerada por IA. O dono coloca o arquivo em midia-extra/I01.jpg."
+    }
+  ],
+  "ebooks": [
+    { "id": "D01", "titulo": "{Título como o lead vê}", "subtitulo": "{promessa curta}", "camada": "funcional", "arquivo": "ebooks/md/D01.md", "capa": "C-D01" },
+    { "id": "D02", "titulo": "", "subtitulo": "", "camada": "emocional", "arquivo": "ebooks/md/D02.md", "capa": "C-D02" },
+    { "id": "D03", "titulo": "", "subtitulo": "", "camada": "social", "arquivo": "ebooks/md/D03.md", "capa": "C-D03" },
+    { "id": "D04", "titulo": "", "subtitulo": "", "camada": "identitário", "arquivo": "ebooks/md/D04.md", "capa": "C-D04" },
+    { "id": "D05", "titulo": "", "subtitulo": "", "camada": "transformacional", "arquivo": "ebooks/md/D05.md", "capa": "C-D05" }
+  ]
+}

@@ -1,0 +1,45 @@
+# Como o tom sai da pergunta 1 da entrada. Tudo é proposta para o checkpoint.
+# O squad nunca assume público. Se a pergunta 1 não deixar claro, pergunta.
+
+regras_gerais:
+  - "escrita de pessoa da idade do público, narrador pessoa comum, só a pergunta sem formato de resposta (regras 26 a 28 de regras-inegociaveis.md)"
+  - "concordância de gênero do áudio igual ao público (tranquilo ou tranquila, obrigado ou obrigada, sincero ou sincera)"
+  - "WhatsApp de gente comum, frases curtas, uma ideia por balão, 'pra', 'tá', 'né' quando o público fala assim"
+  - "sem travessão e sem dois-pontos nos balões"
+  - "sem jargão técnico do nicho sem explicar"
+  - "nunca tratar o lead como caloteiro, mesmo na cobrança"
+  - "idioma e país (regra 48): o tom sai no idioma e no jeito do país principal do público, nunca num idioma neutro. As marcas de oralidade ('pra', 'tá', 'né') viram as equivalentes daquele país, do jeito que uma pessoa da idade do público escreve no WhatsApp, sem caricatura e sem erro de propósito. Tratamento (tu, você, usted, vos) pelo país e pela idade do público, marcado [PROPOSTA]"
+
+por_sinal_do_publico:
+  homem_de_mais_idade:
+    tom: "seco, direto, de igual para igual"
+    sem: ["emoji", "diminutivo (tudinho, rapidinho)", "frase de autoajuda (você não tá sozinho)", "'de coração'"]
+    narrador: "par que viveu a dor, da mesma geração"
+  mulher_de_mais_idade:
+    tom: "acolhedor e próximo, de amiga para amiga"
+    pode: ["emoji com moderação (1 por bloco, nunca no áudio)", "diminutivo leve"]
+    narrador: "par que viveu a dor, ou quem cuida dela"
+  publico_jovem:
+    tom: "rápido, leve, sem formalidade"
+    pode: ["emoji", "gíria do público se a pergunta 1 indicar"]
+  pouca_intimidade_com_pix:
+    exige: ["passo a passo de copiar e colar a chave", "mensagem pronta para encaminhar a quem faz o Pix", "explicação do nome no banco"]
+  desconfiado_de_golpe:
+    exige: ["regra da casa repetida (recebe primeiro)", "nome no banco explicado antes da chave", "pedido de mídia de autoridade no E3"]
+  religioso:
+    pode: ["fé e palavra como valor, se a pergunta 1 indicar", "contribuição sugerida e livre no E3 e no Pix (regra 43): 'peço uma pequena contribuição de {valor}, mas você pode enviar quanto sentir no coração'"]
+    leitor: "piso de R$ 1,00 (regra 43)"
+    nunca_citar: "o destino do dinheiro"
+    nunca: ["usar a fé para cobrar"]
+  muito_honesto_se_ofende_se_cobrado:
+    exige: ["cobrança só pela identidade", "F16 (o último) com a decisão na consciência dele, sem acusação"]
+
+  homens_tema_sexual:   # decisão do dono, 04/11/2026
+    tom: "papo de bar entre amigos. Frase curta, palavra do dia a dia, direto, sem rodeio"
+    exige: ["falar com todas as letras no áudio (broxar, ficar duro, meia bomba, gozar rápido, transar, pau, tesão)"]
+    nunca: ["falar em código ou rodeio, como lá embaixo, firmar, a cama, aquela parte", "termo de médico (disfunção erétil, ejaculação precoce) no áudio ou no balão", "prometer aumentar o tamanho"]
+    balao: "tudo direto também, só sem a palavra pau, para não chamar a atenção do filtro do WhatsApp"
+
+narrador:
+  regra: "nome fictício até a parceria. Idade, história, tempo de uso e números entram na lista de troca"
+  de_onde_sai: "público e dor. Um narrador que já viveu a dor ou que trata dela"

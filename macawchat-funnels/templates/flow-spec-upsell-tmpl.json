@@ -1,0 +1,181 @@
+{
+ "_leia": "Mapa padrão de UM nível de upsell (regras 45 a 47, 15/11/2026) no formato que scripts/build-macawchat.mjs expande e scripts/build-flowspec.mjs converte (--tipo upsell vem do campo tipo). O flow-architect copia para output/{slug}/upsell-{N}/flow-spec.json, põe nivel 1 ou 2, troca cada {CAMPO} pelo texto aprovado e, no U2, troca o gatilho.tag para \"Upsell 1 {NOME_DO_MECANISMO}\". {N} vira o nível sozinho no expand. Pague primeiro: oferta, Pix, cobrança, comprovante e só então a entrega (nenhum documento antes do leitor positivo). Teste fatorial oferta × preço: o sorteio_oferta escolhe a oferta (tag AB U{N} {NOME_DO_MECANISMO} {V}) e, quando a lead responde a oferta, o sorteio_preco da raia escolhe o preço (tag Preço U{N} {NOME_DO_MECANISMO} {VALOR}). Nós por_variante saem um por oferta; por_preco saem um por preço; com os dois, um por preço e por oferta (ref_<p>_<v>). Os campos da variante viram {CAMPO} no texto ({PRODUTO}, {BENEFICIO}): toda menção ao produto leva nome + benefício (regra 47). O preço só aparece em texto, no u4_pix (regra 46): nenhum áudio fala valor. Cobrança R1 a R4 em 30 min, 90 min, 4 h e 4 h depois do Pix, sem citar valor, dentro da janela de 24 h (regra 40). A entrega vem pela tag Upsell {N} {NOME_DO_MECANISMO}: a condição pela tag da oferta escolhe o ebook certo. Colunas do funil do produto · Oferta Upsell {N} e Upsell {N}. Idioma (regra 48, 15/11/2026): \"idioma\" igual ao da linha Idioma · do topo do workflow (padrão pt-BR). Fora do português, TODO texto de balão é reescrito no idioma do lead, inclusive os trechos fixos deste template (Chave Pix, No banco aparece, Vou mandar a chave sozinha...); build-flowspec.mjs recusa o que ficar em português e qualquer linha _pt-BR: da tradução. Tags, colunas, nome do fluxo e instrução do leitor seguem em pt-BR.",
+ "idioma": { "nome": "Português", "pais": "Brasil", "codigo": "pt-BR", "iso": "pt" },
+ "tipo": "upsell",
+ "nivel": 1,
+ "nome": "{NOME_DO_MECANISMO} - Upsell {N}",
+ "aprovacao": { "aprovado": false, "por": "", "em": "", "versao_workflow": "" },
+ "gatilho": { "tag": "Front {NOME_DO_MECANISMO}", "canais": ["whatsapp"], "midia": true },
+ "variantes": [
+  { "id": "a", "label": "A", "peso": 20, "produto": "{PRODUTO_A}", "beneficio": "{BENEFICIO_A}" },
+  { "id": "b", "label": "B", "peso": 20, "produto": "{PRODUTO_B}", "beneficio": "{BENEFICIO_B}" },
+  { "id": "c", "label": "C", "peso": 20, "produto": "{PRODUTO_C}", "beneficio": "{BENEFICIO_C}" },
+  { "id": "d", "label": "D", "peso": 20, "produto": "{PRODUTO_D}", "beneficio": "{BENEFICIO_D}" },
+  { "id": "e", "label": "E", "peso": 20, "produto": "{PRODUTO_E}", "beneficio": "{BENEFICIO_E}" }
+ ],
+ "precos": [
+  { "id": "p1", "valor": "19,90", "peso": 20 },
+  { "id": "p2", "valor": "29,90", "peso": 20 },
+  { "id": "p3", "valor": "47,00", "peso": 20 },
+  { "id": "p4", "valor": "67,00", "peso": 20 },
+  { "id": "p5", "valor": "97,00", "peso": 20 }
+ ],
+ "nodes": [
+  { "ref": "uma_vez_1", "kind": "once" },
+  { "ref": "espera_inicio", "kind": "delay", "amount": 15, "unit": "minutes" },
+  { "ref": "acoes_oferta_col", "kind": "action", "actions": [{ "type": "move_column", "column_name": "Oferta Upsell {N}", "column_id": "" }] },
+  { "ref": "sorteio_oferta", "kind": "random", "ramos_das_variantes": true, "medir_por": "venda", "random_every_time": false },
+  { "ref": "acoes_versao", "kind": "action", "por_variante": true, "actions": [{ "type": "add_tag", "tag_name": "AB U{N} {NOME_DO_MECANISMO} {V}", "tag_id": "" }] },
+
+  { "ref": "u1_ponte", "kind": "message", "por_variante": true, "items": [
+   { "type": "text", "text": "{U1_PONTE_AGRADECE_E_ABRE}", "digitando_segundos": 5 },
+   { "type": "audio", "midia_id": "A01-{V}" }
+  ]},
+  { "ref": "u2_dor", "kind": "message", "por_variante": true, "items": [
+   { "type": "audio", "midia_id": "A02-{V}" },
+   { "type": "text", "text": "{U2_DOR_NOVA_ESCRITA}", "digitando_segundos": 4 },
+   { "type": "audio", "midia_id": "A03-{V}" }
+  ]},
+  { "ref": "resposta_u2", "kind": "wait_reply", "por_variante": true, "timeout_amount": 30, "timeout_unit": "minutes" },
+  { "ref": "u3_oferta", "kind": "message", "por_variante": true, "items": [
+   { "type": "audio", "midia_id": "A04-{V}" },
+   { "type": "text", "text": "{U3_OFERTA_ESCRITA · {PRODUTO} · {BENEFICIO} · você paga e recebe na hora, sem valor}", "digitando_segundos": 4 },
+   { "type": "text", "text": "{U3_PERGUNTA}", "digitando_segundos": 3 }
+  ]},
+  { "ref": "resposta_u3", "kind": "wait_reply", "por_variante": true, "timeout_amount": 30, "timeout_unit": "minutes" },
+  { "ref": "lembrete_u3", "kind": "message", "por_variante": true, "items": [ { "type": "text", "text": "{U3_LEMBRETE_SEM_VALOR}", "digitando_segundos": 3 } ] },
+  { "ref": "resposta_lembrete_u3", "kind": "wait_reply", "por_variante": true, "timeout_amount": 4, "timeout_unit": "hours" },
+
+  { "ref": "sorteio_preco", "kind": "random", "por_variante": true, "ramos_dos_precos": true, "medir_por": "venda", "random_every_time": false },
+  { "ref": "acoes_preco", "kind": "action", "por_variante": true, "por_preco": true, "actions": [{ "type": "add_tag", "tag_name": "Preço U{N} {NOME_DO_MECANISMO} {VALOR}", "tag_id": "" }] },
+  { "ref": "u4_pix", "kind": "message", "por_variante": true, "por_preco": true, "items": [
+   { "type": "audio", "midia_id": "A05" },
+   { "type": "text", "text": "{U4_VALOR_E_NOME_NO_BANCO · R$ {VALOR}}", "digitando_segundos": 4 },
+   { "type": "text", "text": "A chave Pix é o meu celular {CHAVE_FORMATADA}, no nome de {NOME_NO_BANCO}\nValor R$ *{VALOR}*", "digitando_segundos": 4 },
+   { "type": "text", "text": "{CHAVE_SO_NUMEROS}", "digitando_segundos": 2 },
+   { "type": "text", "text": "{MENSAGEM_PARA_ENCAMINHAR · R$ {VALOR}}", "digitando_segundos": 3 },
+   { "type": "text", "text": "{U4_PEDIDO_DO_COMPROVANTE}", "digitando_segundos": 3 }
+  ]},
+
+  { "ref": "resposta_r0", "kind": "wait_reply", "por_variante": true, "timeout_amount": 30, "timeout_unit": "minutes" },
+  { "ref": "analise_r0", "kind": "media_analyzer", "por_variante": true, "instrucao": "{PROMPT_DO_ANALISADOR}" },
+  { "ref": "pixel_r0", "kind": "meta_pixel", "por_variante": true, "valor": "{{analise_r0_{v}.dados.valor}}" },
+  { "ref": "cobranca_r1", "kind": "message", "por_variante": true, "items": [ { "type": "audio", "midia_id": "A06-{V}" }, { "type": "text", "text": "{R1_ESCRITO_SEM_VALOR}", "digitando_segundos": 3 }, { "type": "text", "text": "{CHAVE_SO_NUMEROS}", "digitando_segundos": 2 } ] },
+  { "ref": "resposta_r1", "kind": "wait_reply", "por_variante": true, "timeout_amount": 90, "timeout_unit": "minutes" },
+  { "ref": "analise_r1", "kind": "media_analyzer", "por_variante": true, "instrucao": "{PROMPT_DO_ANALISADOR}" },
+  { "ref": "pixel_r1", "kind": "meta_pixel", "por_variante": true, "valor": "{{analise_r1_{v}.dados.valor}}" },
+  { "ref": "cobranca_r2", "kind": "message", "por_variante": true, "items": [ { "type": "text", "text": "{R2_ESCRITO_SEM_VALOR}", "digitando_segundos": 3 } ] },
+  { "ref": "resposta_r2", "kind": "wait_reply", "por_variante": true, "timeout_amount": 4, "timeout_unit": "hours" },
+  { "ref": "analise_r2", "kind": "media_analyzer", "por_variante": true, "instrucao": "{PROMPT_DO_ANALISADOR}" },
+  { "ref": "pixel_r2", "kind": "meta_pixel", "por_variante": true, "valor": "{{analise_r2_{v}.dados.valor}}" },
+  { "ref": "cobranca_r3", "kind": "message", "por_variante": true, "items": [ { "type": "text", "text": "{R3_ESCRITO_SEM_VALOR}", "digitando_segundos": 3 }, { "type": "text", "text": "{CHAVE_SO_NUMEROS}", "digitando_segundos": 2 } ] },
+  { "ref": "resposta_r3", "kind": "wait_reply", "por_variante": true, "timeout_amount": 4, "timeout_unit": "hours" },
+  { "ref": "analise_r3", "kind": "media_analyzer", "por_variante": true, "instrucao": "{PROMPT_DO_ANALISADOR}" },
+  { "ref": "pixel_r3", "kind": "meta_pixel", "por_variante": true, "valor": "{{analise_r3_{v}.dados.valor}}" },
+  { "ref": "cobranca_r4_ultimo", "kind": "message", "por_variante": true, "items": [ { "type": "audio", "midia_id": "A07-{V}" }, { "type": "text", "text": "{R4_ULTIMO_ESCRITO_SEM_VALOR}", "digitando_segundos": 3 } ] },
+  { "ref": "resposta_r4", "kind": "wait_reply", "por_variante": true, "timeout_amount": 4, "timeout_unit": "hours" },
+  { "ref": "analise_r4", "kind": "media_analyzer", "por_variante": true, "instrucao": "{PROMPT_DO_ANALISADOR}" },
+  { "ref": "pixel_r4", "kind": "meta_pixel", "por_variante": true, "valor": "{{analise_r4_{v}.dados.valor}}" },
+
+  { "ref": "analise_midia", "kind": "media_analyzer", "instrucao": "{PROMPT_DO_ANALISADOR}" },
+  { "ref": "pixel_midia", "kind": "meta_pixel", "valor": "{{analise_midia.dados.valor}}" },
+
+  { "ref": "uma_vez_compra", "kind": "once" },
+  { "ref": "acoes_compra", "kind": "action", "actions": [{ "type": "move_column", "column_name": "Upsell {N}", "column_id": "" }, { "type": "add_tag", "tag_name": "Upsell {N} {NOME_DO_MECANISMO}", "tag_id": "" }] },
+
+  { "ref": "cond", "kind": "condition", "por_variante": true, "match": "all", "rules": [{ "source": "tag", "operator": "has", "tag": "AB U{N} {NOME_DO_MECANISMO} {V}" }] },
+  { "ref": "u5_entrega", "kind": "message", "por_variante": true, "items": [
+   { "type": "text", "text": "{U5_CHEGOU_E_AGRADECE}", "digitando_segundos": 3 },
+   { "type": "document", "midia_id": "D01-{V}", "filename": "{PDF_DO_PRODUTO_NOME_PARA_O_LEAD}" },
+   { "type": "audio", "midia_id": "A08-{V}" },
+   { "type": "text", "text": "{U5_COMO_USAR_ESCRITO}", "digitando_segundos": 4 }
+  ]},
+  { "ref": "u6_ponte", "kind": "message", "por_variante": true, "items": [
+   { "type": "audio", "midia_id": "A09-{V}" },
+   { "type": "text", "text": "{U6_PONTE_ESCRITA · no U1 prepara o U2, no U2 fecha a conversa}", "digitando_segundos": 3 }
+  ]},
+
+  { "ref": "fim_repetido", "kind": "end" },
+  { "ref": "fim_sem_resposta", "kind": "end" },
+  { "ref": "fim_nao_pagou", "kind": "end" },
+  { "ref": "fim_midia_negativa", "kind": "end" },
+  { "ref": "fim_sem_oferta", "kind": "end" },
+  { "ref": "fim_pos", "kind": "end" }
+ ],
+ "edges": [
+  ["gatilho", "tag", "uma_vez_1"],
+  ["gatilho", "midia", "analise_midia"],
+  ["uma_vez_1", "first", "espera_inicio"],
+  ["uma_vez_1", "repeat", "fim_repetido"],
+  ["espera_inicio", "default", "acoes_oferta_col"],
+  ["acoes_oferta_col", "default", "sorteio_oferta"],
+  ["sorteio_oferta", "{v}", "acoes_versao_{v}"],
+  ["acoes_versao_{v}", "default", "u1_ponte_{v}"],
+
+  ["u1_ponte_{v}", "default", "u2_dor_{v}"],
+  ["u2_dor_{v}", "default", "resposta_u2_{v}"],
+  ["resposta_u2_{v}", "replied", "u3_oferta_{v}"],
+  ["resposta_u2_{v}", "timeout", "u3_oferta_{v}"],
+  ["u3_oferta_{v}", "default", "resposta_u3_{v}"],
+  ["resposta_u3_{v}", "replied", "sorteio_preco_{v}"],
+  ["resposta_u3_{v}", "timeout", "lembrete_u3_{v}"],
+  ["lembrete_u3_{v}", "default", "resposta_lembrete_u3_{v}"],
+  ["resposta_lembrete_u3_{v}", "replied", "sorteio_preco_{v}"],
+  ["resposta_lembrete_u3_{v}", "timeout", "fim_sem_resposta"],
+
+  ["sorteio_preco_{v}", "{p}", "acoes_preco_{p}_{v}"],
+  ["acoes_preco_{p}_{v}", "default", "u4_pix_{p}_{v}"],
+  ["u4_pix_{p}_{v}", "default", "resposta_r0_{v}"],
+
+  ["resposta_r0_{v}", "replied", "analise_r0_{v}"],
+  ["resposta_r0_{v}", "timeout", "cobranca_r1_{v}"],
+  ["analise_r0_{v}", "sim", "pixel_r0_{v}"],
+  ["analise_r0_{v}", "sim", "uma_vez_compra"],
+  ["analise_r0_{v}", "nao", "resposta_r0_{v}"],
+  ["cobranca_r1_{v}", "default", "resposta_r1_{v}"],
+  ["resposta_r1_{v}", "replied", "analise_r1_{v}"],
+  ["resposta_r1_{v}", "timeout", "cobranca_r2_{v}"],
+  ["analise_r1_{v}", "sim", "pixel_r1_{v}"],
+  ["analise_r1_{v}", "sim", "uma_vez_compra"],
+  ["analise_r1_{v}", "nao", "resposta_r1_{v}"],
+  ["cobranca_r2_{v}", "default", "resposta_r2_{v}"],
+  ["resposta_r2_{v}", "replied", "analise_r2_{v}"],
+  ["resposta_r2_{v}", "timeout", "cobranca_r3_{v}"],
+  ["analise_r2_{v}", "sim", "pixel_r2_{v}"],
+  ["analise_r2_{v}", "sim", "uma_vez_compra"],
+  ["analise_r2_{v}", "nao", "resposta_r2_{v}"],
+  ["cobranca_r3_{v}", "default", "resposta_r3_{v}"],
+  ["resposta_r3_{v}", "replied", "analise_r3_{v}"],
+  ["resposta_r3_{v}", "timeout", "cobranca_r4_ultimo_{v}"],
+  ["analise_r3_{v}", "sim", "pixel_r3_{v}"],
+  ["analise_r3_{v}", "sim", "uma_vez_compra"],
+  ["analise_r3_{v}", "nao", "resposta_r3_{v}"],
+  ["cobranca_r4_ultimo_{v}", "default", "resposta_r4_{v}"],
+  ["resposta_r4_{v}", "replied", "analise_r4_{v}"],
+  ["resposta_r4_{v}", "timeout", "fim_nao_pagou"],
+  ["analise_r4_{v}", "sim", "pixel_r4_{v}"],
+  ["analise_r4_{v}", "sim", "uma_vez_compra"],
+  ["analise_r4_{v}", "nao", "resposta_r4_{v}"],
+
+  ["analise_midia", "sim", "pixel_midia"],
+  ["analise_midia", "sim", "uma_vez_compra"],
+  ["analise_midia", "nao", "fim_midia_negativa"],
+
+  ["uma_vez_compra", "first", "acoes_compra"],
+  ["uma_vez_compra", "repeat", "fim_pos"],
+  ["acoes_compra", "default", "cond_a"],
+  ["cond_a", "true", "u5_entrega_a"],
+  ["cond_a", "false", "cond_b"],
+  ["cond_b", "true", "u5_entrega_b"],
+  ["cond_b", "false", "cond_c"],
+  ["cond_c", "true", "u5_entrega_c"],
+  ["cond_c", "false", "cond_d"],
+  ["cond_d", "true", "u5_entrega_d"],
+  ["cond_d", "false", "cond_e"],
+  ["cond_e", "true", "u5_entrega_e"],
+  ["cond_e", "false", "fim_sem_oferta"],
+  ["u5_entrega_{v}", "default", "u6_ponte_{v}"],
+  ["u6_ponte_{v}", "default", "fim_pos"]
+ ],
+ "dependencias": []
+}

@@ -1,0 +1,16 @@
+{
+  "name": "macawchat-funnels-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Squad de funis de WhatsApp X1 para o MacawChat, para rodar no Claude Code",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "setup": "npm install --no-audit --no-fund --prefix macawchat-funnels && node setup/instalar.mjs",
+    "bucket": "node setup/criar-bucket.mjs",
+    "verificar": "node setup/verificar.mjs",
+    "test": "node --test macawchat-funnels/tests/scripts.test.mjs"
+  }
+}

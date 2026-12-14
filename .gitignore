@@ -1,0 +1,16 @@
+# Credenciais: nunca vão para o git
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+
+# Seus funis: ficam só na sua máquina (mídia vai para o seu Supabase)
+macawchat-funnels/output/*
+!macawchat-funnels/output/.gitkeep
+
+# Sistema
+.DS_Store
+Thumbs.db
+*.log

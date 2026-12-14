@@ -1,0 +1,68 @@
+# Tempos padrão do workflow do front. Tudo aqui é PROPOSTA que o usuário confirma no
+# checkpoint. Fontes: fluxo ao vivo de referência (macawchat-funnels/tests/fixtures/),
+# templates X1 em output/template-funil-x1/ (repo Pessoal) e o briefing.
+
+digitando:
+  abertura_antes_do_primeiro_audio: 15
+  balao_comum: "2 a 4 s"
+  chave_sozinha: 2
+
+audio:
+  duracao: "20 a 50 s por áudio, até ~60 s no explicativo do E4"
+  gravacao: "como quem manda áudio para um conhecido, pelo próprio WhatsApp ou num cômodo de casa, nunca estúdio. Valor por extenso"
+
+antes_do_sim:   # E1 e E3 (o E2 saiu em 14/11/2026, regra 36)
+  # O wait_reply avança na hora em que o lead responde. A espera só define quando sai
+  # o lembrete para quem fica em silêncio.
+  espera_do_bloco: "20 min no E1, 30 min no E3. Nunca menos que a duração dos áudios do bloco + 3 min"
+  lembrete: "sai quando a espera do bloco acaba"
+  toque_do_periodo: "cerca de 22 h depois do lembrete, ainda dentro das 24 h desde a última mensagem do lead (regra 40). Sem 'bom dia' e sem 'ontem'. A resposta dispara o bloco onde ele parou"
+  depois_do_toque: "1 dia de espera e fim"
+
+cobranca:   # E6, só depois do balão do Pix
+  inicio: "30 min depois do pedido do comprovante"
+  toques:
+    - { id: F1, quando: "+30 min", funcao: "lembrete leve. Tira a desculpa do esquecimento, a chave está logo ali, é rápido. Reenvia a chave sozinha" }
+    - { id: F2, quando: "+1 h", funcao: "palavra dada. O material foi antes porque ele respondeu que pagava ao receber" }
+    - { id: F3, quando: "+1h30", funcao: "sem desculpa. Desmonta de uma vez os bloqueios práticos (dificuldade, quem faz o Pix é outra pessoa, não tem Pix). Reenvia a chave sozinha" }
+    - { id: F4, quando: "+2 h", funcao: "começar com tudo certo. Liga o pagamento ao começo da transformação (camada identitária)" }
+    - { id: F5, quando: "+2h30", funcao: "a cena do uso. Ele já usando o método, faltando só um minuto dele. Prova social de pagamento só se for verdade e conferida" }
+    - { id: F6, quando: "+3 h", funcao: "é pela palavra. Tira a ideia de que é pelo dinheiro, lembra o combinado e a confiança, sem citar valor" }
+    - { id: F7, quando: "+3h30", funcao: "o presente esperando. Lembra os 2 bônus que chegam com o comprovante (sem valor). Não diz que é o último" }
+  # 14/11/2026 · depois do F7, um toque a cada 2 horas até perto de fechar a janela de 24 h
+  # desde a última mensagem do lead (o Pix sai logo depois da resposta dele ao E3).
+  # Cada um passa antes pelo horário comercial: fora do horário o toque é pulado, nunca adiado.
+  horario_dos_toques_extras: "padrão 08:00 às 21:00 (America/Sao_Paulo), decidido no checkpoint"
+  janela_24h: "o último toque sai em +21h30 do Pix, com 2h30 de folga antes de fechar a janela. Se o lead responder no meio, a janela renova"
+  extras:
+    - { id: F8,  quando: "+5h30",  funcao: "volta leve, como quem lembra no meio do dia. Reenvia a chave sozinha" }
+    - { id: F9,  quando: "+7h30",  funcao: "a dúvida mais comum do nicho respondida (o que faz a pessoa travar), sem pressão" }
+    - { id: F10, quando: "+9h30",  funcao: "o que muda na vida dele usando o método (camada emocional), o pagamento como começo" }
+    - { id: F11, quando: "+11h30", funcao: "a palavra dada, retomada com calma: eu confiei primeiro" }
+    - { id: F12, quando: "+13h30", funcao: "facilitar: quem não consegue pagar sozinho pede para alguém, a mensagem pronta está lá em cima. Reenvia a chave" }
+    - { id: F13, quando: "+15h30", funcao: "o bônus de presente esperando com o nome dele (sem valor)" }
+    - { id: F14, quando: "+17h30", funcao: "identidade: gente que cumpre o que combina (camada identitária)" }
+    - { id: F15, quando: "+19h30", funcao: "aviso de que está chegando o fim, sem dizer que é o último" }
+    - { id: F16, quando: "+21h30", funcao: "último. Anuncia o fim da cobrança, deixa o bônus esperando, passa a decisão para a consciência dele" }
+  depois_do_F16: "espera 1 dia para receber comprovante, depois coluna Não pagou e fim. Nada de cobrança depois do F16"
+  resposta_em_texto: "vai para o analisador. No negativo, volta para a espera de onde parou e a régua continua. A dúvida fica com o agente paralelo"
+  se_o_bloqueio_do_numero_subir: "cortar os extras (F8 a F15) e manter F1, F3, F6, F7 e o F16 como último (proposta para o usuário decidir)"
+
+pos_pagamento:   # E8
+  sequencia: "obrigado → bônus → conferir se abriu → como usar, cada um com par áudio+texto"
+  retorno: "cerca de 20 h depois do comprovante, dentro da janela de 24 h (regra 40). Não pergunta como foram os dias; pergunta se já começou"
+
+pausa_noturna:
+  status: "proposta, não regra. O fluxo ao vivo não tem"
+  proposta: "nada sai depois das 20h30, retoma às 9h, o intervalo continua a partir dele"
+  cobranca_extra: "F8 a F16 já passam pelo bloco business_hours (padrão 8h às 21h): fora do horário o toque é pulado"
+  conflito_nas_fontes: "o template X1 usa 21h às 8h. O usuário escolhe no checkpoint"
+  como_montar: "nó de horário do macawchat, se existir (apelido horario_1 aparece no export). Confirmar na plataforma"
+
+janela_24h:   # regra 40, 14/11/2026, vale para todo workflow
+  regra: "nenhuma mensagem sai depois de 24 h da última mensagem do lead (limite de trabalho 23h30). O build-flowspec recusa o fluxo que quebrar"
+
+api_oficial_whatsapp:
+  quando_vale: "se o número usar a API oficial (perguntar no checkpoint)"
+  regra: "áudio e mensagem livre só saem até 24 h depois da última mensagem do lead. Fora disso só modelo aprovado pela Meta, em texto, sem áudio e sem variável"
+  impacto: "o toque do dia seguinte e o retorno do pós podem cair fora da janela e precisam de modelo aprovado"

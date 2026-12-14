@@ -1,0 +1,33 @@
+{
+  "_leia": "Vozes do ElevenLabs por gênero do narrador (decisão do dono, 14/11/2026). O gen-audios.mjs escolhe a voz por producao.json → voz.genero (feminino | masculino). voz.voice_id no producao.json sobrepõe, para um narrador específico. Os ajustes de 'padrao' valem para todo áudio e podem ser sobrepostos por workflow em producao.json → voz. Voice id não é segredo; a chave fica no .env (ELEVENLABS_API_KEY). Modelo padrão eleven_v4 desde 14/11/2026 (90+ idiomas, até 10 mil caracteres por chamada, aceita language_code). No v4 só valem stability, similarity_boost e clone_strength (0 a 1, só voz profissional ajustada ao v4; null = não manda); style, speed e use_speaker_boost ficam aqui para quem trocar para v2/v3 e são ignorados no v4. Outros modelos: eleven_v4_turbo (mais rápido, aceita audio tags como [sussurrando]), eleven_v3, eleven_multilingual_v2 (ignora language_code), eleven_flash_v2_5 (mais barato). Idioma e país (regra 48, 15/11/2026): o language_code vem de producao.json → idioma.iso (o \"padrao\" vale só sem idioma, ou seja, pt), mas o SOTAQUE vem da voz. Voz do país em por_idioma.{codigo, ex. es-MX}.{feminino|masculino} = { voice_id, nome, origem, em }; depois por_idioma.{iso}; depois a brasileira do gênero, com aviso. scripts/buscar-vozes.mjs acha vozes nativas do país na biblioteca da ElevenLabs e grava a escolhida aqui (--adicionar ... --gravar).",
+  "feminino": {
+    "voice_id": "XrusvFAz43qAW76BcgeX"
+  },
+  "masculino": {
+    "voice_id": "TTyZrDYo6LQowrH8mixJ"
+  },
+  "padrao": {
+    "model_id": "eleven_v4",
+    "language_code": "pt",
+    "stability": 0.5,
+    "similarity_boost": 0.75,
+    "style": 0,
+    "use_speaker_boost": true,
+    "speed": 1,
+    "clone_strength": null,
+    "apply_text_normalization": "auto",
+    "seed": null,
+    "encadear_textos": true
+  },
+  "por_idioma": {
+    "es-MX": {
+      "feminino": {
+        "voice_id": "hHjbwzYZW17oh0p05AKv",
+        "nome": "Gabriela - Warm, Rich and Balanced",
+        "origem": "biblioteca ElevenLabs (es-MX nativa, middle_aged), usada direto pela API sem adicionar na conta",
+        "em": "2026-11-25",
+        "nota": "troca da voz brasileira padrão: em geração longa ela escorregava para o português (teste de 25/11/2026)"
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+# A espinha do workflow do front. Não muda de produto para produto.
+# Cada etapa tem uma FUNÇÃO. O squad escreve a etapa nova a partir da função e das
+# 6 respostas da entrada, nunca a partir das frases de um workflow anterior.
+# Fonte: briefing, seção 3. O E2 (compromisso) foi tirado em 14/11/2026 (regra 36): a dor funda
+# entrou no E1 e da resposta ao E1 o lead vai direto ao E3. A numeração E3 a E9 não mudou.
+
+ordem: [E1, E3, E4, E5, E6, E7, E8, E9]
+
+etapas:
+  E1:
+    nome: "Conexão, dor funda e loop"
+    funcao: >-
+      Uma pessoa comum responde a mensagem do lead, conta quem é, o que descobriu e mudou a
+      vida dela, aprofunda a dor até o lead se reconhecer por inteiro, tira a culpa dele pelo
+      que não deu certo antes, deixa um detalhe no ar e pede licença para mandar.
+      O lead não pode nem imaginar que vai haver venda (regras 25 a 28 e 36).
+    saida_do_lead: "qualquer resposta (vai direto para o E3)"
+    precisa_ter:
+      - "abertura de pessoa respondendo mensagem, com 15 s de digitando (regra 25)"
+      - "quem é o narrador, pessoa comum, em uma ou duas frases (nome fictício até a parceria)"
+      - "o que ele descobriu e o que mudou na vida dele, contado como história dele, sem prometer resultado ao lead"
+      - "cena da dor no dia a dia do público, para o lead se reconhecer (vem da pergunta 2)"
+      - "a dor funda (14/11/2026, veio do antigo E2) · o que ela custa de verdade e por que o que ele já tentou não resolveu, sem 'você me disse'"
+      - "o perdão · não foi falha dele, ninguém contou o detalhe"
+      - "o detalhe que ninguém conta, sem revelar"
+      - "pedido de permissão para mandar, como pergunta simples ('posso te mandar aqui?')"
+      - "nenhum sinal de venda (regra 26)"
+    tamanho: "até 3 áudios de no máximo 50 s, cada um seguido da versão escrita curta, e a pergunta sozinha no fim"
+    variantes: "5 versões, uma por ramo do sorteio, cada uma com um ângulo de entrada próprio e a mesma espinha (regra 37, data/teste-preco.yaml)"
+    erro_comum: "parecer empresa, dar sinal de venda, pedir formato de resposta, revelar o detalhe já aqui, pedir compromisso"
+    gates: [WZ-QG-01, WZ-QG-02, WZ-QG-03, WZ-QG-04, WZ-QG-25, WZ-QG-26, WZ-QG-27]
+
+  # E2 removido em 14/11/2026 (regra 36). A pergunta "você quer e vai usar?" derrubava o fluxo.
+
+  E3:
+    nome: "Como funciona e o acordo"
+    funcao: >-
+      O lead entende a regra da casa (recebe primeiro, paga depois), ouve o preço uma vez
+      e concorda antes de receber.
+    saida_do_lead: "concordância (ou qualquer resposta)"
+    precisa_ter:
+      - "abertura que serve para qualquer resposta anterior"
+      - "a regra da casa, dita com todas as letras, recebe primeiro e paga depois"
+      - "o que vai acontecer com ela usando o método: 3 benefícios do material principal e o que cada um dos 2 presentes faz por ela (regra 41). O formato só uma vez, como facilidade ('livro digital, abre no celular, é bem fácil')"
+      - "o custo real de usar (o que fazer e por quanto tempo), dito como informação, nunca como pergunta de compromisso (regra 36)"
+      - "a promessa mais forte que o mecanismo sustenta, antes do preço"
+      - "o preço uma vez só, com a palavra contribuição se fizer sentido"
+      - "o motivo verdadeiro da cobrança, se existir (proposta para o usuário confirmar)"
+      - "pedido de acordo, uma pergunta só, que toca a identidade e a honestidade do lead (ex. 'posso acreditar na sua honestidade?'), nunca um 'combinado?' neutro (04/11/2026)"
+    variantes: "um bloco por preço em teste, idênticos fora o valor (data/teste-preco.yaml)"
+    gates: [WZ-QG-05, WZ-QG-07, WZ-QG-10]
+
+  E4:
+    nome: "Entrega e fecha o loop"
+    funcao: "O lead recebe tudo e o detalhe aberto no E1 é revelado. A curiosidade só fecha aqui."
+    precisa_ter:
+      - "os arquivos do entregável, o principal primeiro, nome legível"
+      - "áudio 'lembra do detalhe que eu te falei? é esse aqui' com o modo de usar e os cuidados"
+      - "a promessa no máximo antes do preço (regra 38). Dose e sinal de parar ficam no D01"
+      - "onde achar o que for preciso, se o método pedir itens"
+    gates: [WZ-QG-02, WZ-QG-16]
+
+  E5:
+    nome: "Pix"
+    funcao: >-
+      Nome que aparece no banco explicado antes da chave, chave sozinha num balão, pedido
+      'faz agora e me manda o comprovante', e mensagem pronta para encaminhar a quem faz o Pix
+      quando o público costuma pedir ajuda para pagar.
+    precisa_ter:
+      - "áudio que lembra o que o lead respondeu, só com 'eu te perguntei e você me respondeu'"
+      - "explicação do nome no banco antes da chave"
+      - "balão com chave formatada, tipo, nome no banco e valor da variante"
+      - "balão só com a chave, só os números"
+      - "passo a passo de copiar e colar (segurar o dedo, Pix, pagar com chave, colar)"
+      - "mensagem pronta para encaminhar, se o público pede ajuda para pagar. Discreta, sem dizer o que é o produto, o mecanismo ou o nicho (isso gera pergunta de quem paga). Diz só que a pessoa já recebeu e falta pagar, valor, chave, nome no banco e o pedido do comprovante (04/11/2026)"
+      - "pedido para agora, nunca outro dia"
+    gates: [WZ-QG-15, WZ-QG-10, WZ-QG-16]
+
+  E6:
+    nome: "Cobrança"
+    funcao: >-
+      Quem recebeu e sumiu é cobrado pela identidade (gente de palavra), nunca por ameaça
+      ou humilhação. Cada toque tira uma desculpa. Sem valor nenhum.
+    precisa_ter:
+      - "7 toques de 30 em 30 min (F1 a F7) e mais 9 de 2 em 2 horas (F8 a F16), cada um com uma função de data/cadencias.yaml"
+      - "F8 a F16 só dentro do horário comercial (fora dele o toque é pulado) e todos dentro da janela de 24 h"
+      - "F16 anuncia que é o último e depois dele não sai mais nada de cobrança"
+      - "chave sozinha reenviada no F1 e no F3"
+      - "resposta em texto volta para a régua de onde parou"
+    gates: [WZ-QG-10, WZ-QG-17, WZ-QG-18, WZ-QG-22]
+
+  E7:
+    nome: "Validação"
+    funcao: "Comprovante lido por IA, Purchase disparado com o valor lido."
+    precisa_ter:
+      - "media_analyzer preset pagamento, piso abaixo do menor preço em teste"
+      - "recebedor e chave iguais aos do balão e do áudio"
+      - "meta_pixel Purchase com {{<analisador>.dados.valor}}"
+    gates: [WZ-QG-15]
+
+  E8:
+    nome: "Pós-pagamento"
+    funcao: >-
+      Agradece a confiança, libera o bônus, confere se os arquivos abriram, ensina a usar
+      e faz o retorno dias depois. Sem grupo e sem upsell dentro do front, o upsell é a modalidade separada `*novo-upsell`, regra 17.
+    precisa_ter:
+      - "cada assunto com o seu par áudio+texto saindo junto"
+      - "o bônus que a entrada listar, logo depois do áudio que o anuncia"
+      - "retorno cerca de 20 h depois do comprovante, dentro da janela de 24 h (regra 40)"
+    gates: [WZ-QG-06, WZ-QG-16, WZ-QG-19]
+
+  E9:
+    nome: "Lembretes antes do sim"
+    funcao: >-
+      Quem parou em E1 ou E3 recebe toques curtos que repetem a pergunta do bloco
+      onde parou. Sem valor.
+    precisa_ter:
+      - "um lembrete por bloco (+20 a 30 min) e um toque cerca de 22 h depois, dentro da janela de 24 h (regra 40). Nunca 'ontem'"
+      - "a resposta ao toque dispara o bloco onde ele parou"
+    gates: [WZ-QG-10]

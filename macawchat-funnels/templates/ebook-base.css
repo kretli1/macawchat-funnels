@@ -1,0 +1,79 @@
+/* Base dos ebooks do macawchat-funnels. Não editar por workflow.
+   O design system de cada workflow (output/{slug}/design-system/tokens.json) vira as
+   variáveis abaixo, e o ebook.css do workflow, se existir, entra depois deste arquivo.
+   Leitura no celular: A5, 1 coluna, corpo grande, parágrafo curto, respiro
+   (aiox-design/data/high-retention-reading-guide.md). */
+
+:root {
+  --cor-fundo: #fffdf8;
+  --cor-texto: #2a2622;
+  --cor-suave: #6b625a;
+  --cor-primaria: #7a3e1d;
+  --cor-secundaria: #d9a441;
+  --cor-destaque-fundo: #fbf0dc;
+  --cor-borda: #e8dccb;
+  --fonte-titulo: Georgia, serif;
+  --fonte-texto: Verdana, sans-serif;
+  --tamanho-base: 12.5pt;
+  --entrelinha: 1.6;
+  --raio: 10px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--cor-fundo); color: var(--cor-texto); }
+body { font-family: var(--fonte-texto); font-size: var(--tamanho-base); line-height: var(--entrelinha);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Capa: página inteira */
+.capa { height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; position: relative;
+  page-break-after: always; break-after: page; overflow: hidden; background: var(--cor-primaria); color: #fff; }
+.capa img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.capa .faixa { position: relative; padding: 14mm 12mm; background: linear-gradient(transparent, rgba(0,0,0,.72) 30%); }
+.capa h1 { font-family: var(--fonte-titulo); font-size: 26pt; line-height: 1.15; margin: 0 0 4mm; color: #fff; }
+.capa .sub { font-size: 12pt; opacity: .92; margin: 0 0 6mm; }
+.capa .autor { font-size: 10pt; letter-spacing: .08em; text-transform: uppercase; color: var(--cor-secundaria); }
+
+/* Capa de revista (regra 53): imagem inteira na página 1, sem margem nem número */
+@page :first { margin: 0; }
+.capa-inteira { width: 148mm; height: 210mm; margin: 0; padding: 0; overflow: hidden; page-break-after: always; break-after: page; }
+.capa-inteira img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Sumário */
+.sumario { page-break-after: always; break-after: page; padding-top: 6mm; }
+.sumario h2 { margin-top: 0; font-family: var(--fonte-titulo); color: var(--cor-primaria); font-size: 17pt; }
+.sumario ol { padding-left: 1.2em; }
+.sumario li { margin: 0 0 2.5mm; }
+.sumario a { color: var(--cor-texto); text-decoration: none; border-bottom: 1px dotted var(--cor-secundaria); }
+
+/* Corpo */
+main h1, main h2, main h3 { font-family: var(--fonte-titulo); color: var(--cor-primaria); line-height: 1.2; }
+main h1 { font-size: 22pt; margin: 0 0 6mm; }
+main h2 { font-size: 17pt; margin: 10mm 0 4mm; page-break-after: avoid; break-after: avoid; }
+main h2.capitulo { page-break-before: always; break-before: page; margin-top: 0; padding-top: 4mm;
+  border-bottom: 3px solid var(--cor-secundaria); padding-bottom: 2mm; }
+main h3 { font-size: 13.5pt; margin: 7mm 0 2mm; page-break-after: avoid; break-after: avoid; }
+main p { margin: 0 0 3.5mm; orphans: 3; widows: 3; }
+main ul, main ol { margin: 0 0 4mm; padding-left: 1.3em; }
+main li { margin: 0 0 1.8mm; }
+main strong { color: var(--cor-primaria); }
+main img { max-width: 100%; border-radius: var(--raio); display: block; margin: 4mm auto; page-break-inside: avoid; break-inside: avoid; }
+main hr { border: 0; border-top: 1px solid var(--cor-borda); margin: 7mm 0; }
+
+/* Destaque: blockquote do markdown vira caixa */
+main blockquote { margin: 5mm 0; padding: 4mm 5mm; background: var(--cor-destaque-fundo);
+  border-left: 4px solid var(--cor-secundaria); border-radius: var(--raio); page-break-inside: avoid; break-inside: avoid; }
+main blockquote p:last-child { margin-bottom: 0; }
+
+/* Tabelas (doses, calendário, checklist) */
+main table { width: 100%; border-collapse: collapse; margin: 4mm 0; font-size: .92em; page-break-inside: avoid; break-inside: avoid; }
+main th { background: var(--cor-primaria); color: #fff; text-align: left; padding: 2mm 3mm; }
+main td { border-bottom: 1px solid var(--cor-borda); padding: 2mm 3mm; vertical-align: top; }
+
+/* Checklist do markdown: - [ ] item */
+main li input[type=checkbox] { transform: scale(1.2); margin-right: 2mm; }
+main li:has(> input[type=checkbox]) { list-style: none; margin-left: -1.3em; }
+
+/* Cuidado / sinal de parar: blockquote que começa com ⚠️ */
+main blockquote.cuidado { background: #fdecea; border-left-color: #c0392b; }
+
+.quebra { page-break-after: always; break-after: page; }
